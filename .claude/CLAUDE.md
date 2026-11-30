@@ -53,6 +53,9 @@ inne zostaje małymi literami. Identyfikatory paczek: `com.polestorm.gopeekgo` i
 
 ## Jak pracujemy
 
+- **reguły wspólne rodziny go*go** są w globalnym `~/.claude/CLAUDE.md` (sekcja „Układ repozytoriów go*go”
+  oraz sekcje o atrybucji commitów, tagach, języku kodu, porównaniach i fuzzingu) i nie są tu powtarzane; ten
+  plik podaje tylko to, co własne dla projektu, oraz odstępstwa, które mają pierwszeństwo;
 - brak funkcji albo błąd renderowania naprawiamy w bibliotece (`../gomdgo`, `../gomermaidgo`), nie obchodzimy
   tutaj; tu jest tylko strona podglądu, arkusz stylów i część macOS. Uwaga: w `gomdgo` każda zmiana plików `*.go`
   pakietu `markdown/` zeruje licznik fuzzingu, więc znaleziska zbieraj w paczki i zapisuj jako uwagi;
@@ -70,10 +73,6 @@ inne zostaje małymi literami. Identyfikatory paczek: `com.polestorm.gopeekgo` i
   `pluginkit -m -A -p com.apple.quicklook.preview` znak `+` oznacza rozszerzenie włączone, `-` wyłączone;
 - nazwy plików, pakietów i identyfikatorów po angielsku (także w Swifcie); komentarze i dokumentacja też po
   angielsku (ADR 0005, odstępstwo od reguły rodziny); teksty widoczne dla użytkownika aplikacji też po angielsku (decyzja właściciela z 2026-11-26);
-- każda decyzja = plik w `docs/adr/`; licencja: Apache 2.0;
 - repozytorium `github.com/polestorm/gopeekgo` (publiczne od 2026-11-26); `gomdgo`, `gomermaidgo`
   i `gohighlightgo` są publiczne;
-  commit i push tylko na prośbę właściciela;
-- opisy commitów po angielsku; przed commitem muszą przechodzić `go vet ./...` i `go test ./...`;
-- opis commita kończy się jedną linią `Made with the help of Claude Code` (po pustym wierszu); nie dopisuj
-  `Co-Authored-By` ani `Claude-Session` (decyzja właściciela z 2026-11-24, przyjęta w `gomdgo`).
+  commit i push tylko na prośbę właściciela.
