@@ -43,14 +43,14 @@ and signed ad hoc, and its extension executable is 50% larger.
 |---|:---:|:---:|
 | Application on disk[^size] | 8.3 MB 🥇 | 63.9 MB |
 | Extension executable, arm64 | 8.2 MB | 5.4 MB 🥇 |
-| Time, 24 kB document[^bench] | 3.5 ms 🥇 | 22.1 ms |
+| Time, 24 kB document[^bench] | 3.5 ms 🥇 | 21.8 ms |
 | Time, 0.2 kB with a diagram | 3.4 ms 🥇 | 17.6 ms |
-| Time, 1.3 MB document | 16.4 ms 🥇 | 214.0 ms |
-| Time, 15 kB of code in 19 languages | 3.9 ms 🥇 | 49.1 ms |
-| Time, 1.3 MB of code | 31 ms 🥇 | 2,212 ms |
+| Time, 1.3 MB document | 16.5 ms 🥇 | 209.7 ms |
+| Time, 15 kB of code in 19 languages | 3.6 ms 🥇 | 47.9 ms |
+| Time, 1.3 MB of code | 31 ms 🥇 | 2,226 ms |
 | Peak memory, 24 kB document | 8.7 MB 🥇 | 21.8 MB |
-| Peak memory, 1.3 MB document | 33.3 MB 🥇 | 59.6 MB |
-| Peak memory, 1.3 MB of code | 43.6 MB 🥇 | 57.3 MB |
+| Peak memory, 1.3 MB document | 33.4 MB 🥇 | 59.6 MB |
+| Peak memory, 1.3 MB of code | 43.7 MB 🥇 | 57.2 MB |
 | Tables, task lists, strikethrough, `www.` links, footnotes, heading identifiers[^feat] | yes | yes |
 | Syntax highlighting | yes | yes |
 | GitHub alerts (`> [!NOTE]`) | yes | yes |

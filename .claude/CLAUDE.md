@@ -7,7 +7,7 @@ Cel właściciela: testować nasze biblioteki na każdym pliku, jaki ma pod ręk
 prawdziwych konsumentów wydanych wersji.
 
 Stan (2026-11-26): **wydana wersja 0.1.0, repozytorium publiczne** (ADR 0004; ADR 0003, uzupełnienie: przed
-24 h fuzzingu `gohighlightgo`, wynik do dopisania). Wersja 0.2.0 (ADR 0006, 0007): podgląd plików Mermaid i kodu,
+24 h fuzzingu `gohighlightgo`, wynik w `docs/testing.md`). Wersja 0.2.0 (ADR 0006, 0007): podgląd plików Mermaid i kodu,
 `gomermaidgo` v0.2.0, Go 1.26. Kolorowanie z `gohighlightgo` v0.1.2 włączone; polecenie `cmd/gopeekgo-render` daje tę samą stronę
 co rozszerzenie. Zainstalowany lokalnie w `~/Applications/GoPeekGo.app`.
 Zacznij od `README.md`, potem `docs/adr/0001-scope-and-build.md`, `docs/roadmap.md`, `docs/testing.md`.

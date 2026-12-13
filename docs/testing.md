@@ -25,12 +25,33 @@ input (with checksums), the method and the limits are described in [`benchmark.m
 of the comparison in `README.md` must come from a row of this section; measurements made in another way are not
 published. The advantage is `(QLMarkdown − gopeekgo) / QLMarkdown × 100%`.
 
+### 2026-12-13, version 0.2.0, mains power
+
+Commit `6076523` (the release 0.2.0), same tool, input and flags as in the runs below, repeated because the first run of
+the day was on battery power. Environment: Apple M4, macOS 27.0.1, **mains power**, Go 1.26.6, gomdgo v0.1.1,
+gomermaidgo v0.2.0, gohighlightgo v0.1.2, QLMarkdown 1.5.7, 15 runs per cell, other programs open on the machine
+(load average 1.9 at the start). This section is the source of the README table.
+
+| input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| `document.md` | 24,499 B | 3.5 ms (3.3 ms) | 21.8 ms (21.5 ms) | 84% | 8.7 MB | 21.8 MB | 60% |
+| `diagram.md` | 202 B | 3.4 ms (3.2 ms) | 17.6 ms (16.4 ms) | 81% | 9.4 MB | 18.3 MB | 49% |
+| 55 × `document.md` | 1,347,445 B | 16.5 ms (15.7 ms) | 209.7 ms (205.7 ms) | 92% | 33.4 MB | 59.6 MB | 44% |
+| `code.md` | 15,429 B | 3.6 ms (3.4 ms) | 47.9 ms (47.6 ms) | 93% | 9.1 MB | 21.2 MB | 57% |
+| 87 × `code.md` | 1,342,323 B | 31.1 ms (30.7 ms) | 2,226.0 ms (2,189.0 ms) | 99% | 43.7 MB | 57.2 MB | 24% |
+
+The sizes on disk are the same as in the battery run below: application 8,255,608 B against 63,896,352 B (87%),
+extension bundle 8,167,680 B against 11,453,601 B (29%), executable 8,161,504 B against 5,426,192 B (−50%).
+
+With `-tags nohighlight`: 3.0, 3.0, 16.4, 2.8 and 11.5 ms; 7.0, 7.6, 31.4, 6.5 and 18.9 MB. Four of the five times of
+QLMarkdown were 6–12% higher in this second run than in the first, so the machine was busier then.
+
 ### 2026-12-13, version 0.2.0, gomermaidgo v0.2.0
 
 The working tree of version 0.2.0 on `85e24d4`: previews of Mermaid and source files (ADR 0006) and all 33 diagram
 types of gomermaidgo v0.2.0. Same tool, input and flags as in the run below. Environment: Apple M4, macOS 27.0.1,
 **battery power** (the earlier runs were on mains power; both programs ran in the same conditions), Go 1.26.6, gomdgo
-v0.1.1, gohighlightgo v0.1.2, QLMarkdown 1.5.7, 15 runs per cell. This section is the source of the README table.
+v0.1.1, gohighlightgo v0.1.2, QLMarkdown 1.5.7, 15 runs per cell. This section was the source of the README table in the tag v0.2.0.
 
 | input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
 |---|--:|--:|--:|--:|--:|--:|--:|
@@ -175,3 +196,19 @@ A finding for gomdgo (for the next batch of notes): a YAML header (`---`, `title
 thematic break and an `<h2>` heading. That follows CommonMark, but YAML headers are common in notes and
 documentation; to be decided whether the library should skip them or return them separately (an option), or the
 preview page should do it.
+
+## Fuzzing of gohighlightgo
+
+ADR 0003 (update of 2026-11-26) released gopeekgo before the 24-hour fuzzing of gohighlightgo. The result, with the
+details in the [test log of gohighlightgo](https://github.com/polestorm/gohighlightgo/blob/main/docs/test-log.md):
+
+| commit | station, date | `FuzzHTML` | `FuzzDefinition` |
+|---|---|---|---|
+| `8b29301` | Synology (linux/amd64), 2026-11-26 – 27 | 20 h wall-clock, ok, without coverage guidance | failure after 6 s: panic `word RETURN in two classes` |
+| `eb1d318` | M6 (darwin/arm64), 2026-12-03 – 04 | 24 core hours, ok | failure after 111 s: the same panic for `COALESCE` |
+| `2f5d777`, with the fix | M5 Pro (darwin/arm64), 2026-12-04 | 24 core hours (4 h × 6), 64,192,276 execs, ok | 24 core hours (4 h × 6), 3,316,930,406 execs, ok |
+
+**None of these commits is v0.1.2, the version in `go.mod`**: the library changed after it (words in two classes,
+`extends`), and there is no release with the fix yet. The panic concerns only definitions passed to `Register`, came
+with a check that v0.1.2 does not have, and gopeekgo does not call `Register`. What v0.1.2 does have is a class that
+depends on map order for a few words of Cassandra CQL and UnrealScript: their colour can differ between runs.
