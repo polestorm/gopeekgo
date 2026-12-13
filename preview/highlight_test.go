@@ -5,6 +5,8 @@ package preview
 import (
 	"strings"
 	"testing"
+
+	"github.com/polestorm/gohighlightgo/highlight"
 )
 
 func TestPageHighlightsCode(t *testing.T) {
@@ -28,5 +30,13 @@ func TestPagePrintsLightCode(t *testing.T) {
 	i := strings.LastIndex(out, "@media print{")
 	if i < 0 || !strings.Contains(out[i:], themeCSS("light")) {
 		t.Error("no light highlighting theme for printing after the auto theme")
+	}
+}
+
+func TestSourceLanguagesExist(t *testing.T) {
+	for lang := range sourceExtensions {
+		if _, ok := highlight.HTML(lang, []byte("x")); !ok {
+			t.Errorf("gohighlightgo has no language %q", lang)
+		}
 	}
 }

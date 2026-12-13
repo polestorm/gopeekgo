@@ -32,6 +32,15 @@ func addHighlighting(blocks map[string]gomdgo.CodeBlockFunc) {
 	}
 }
 
+// sourceBlock shows a whole source file.
+func sourceBlock(b gomdgo.CodeBlock) []byte {
+	if _, ok := highlight.HTML(b.Lang, nil); !ok {
+		return plainBlock(b)
+	}
+	out, _ := highlighted(b) // the error is always nil
+	return out
+}
+
 // highlighted writes a block the way gomdgo does (<pre><code class="language-…">), with the class hl that
 // the theme applies to.
 func highlighted(b gomdgo.CodeBlock) ([]byte, error) {

@@ -7,8 +7,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let text = NSTextField(wrappingLabelWithString:
-            "The GoPeekGo Markdown preview (gomdgo + gomermaidgo + gohighlightgo) is installed.\n\n" +
-            "Select a .md file in Finder and press Space. To turn the extension on or off, open " +
+            "The GoPeekGo preview of Markdown, Mermaid and source files (gomdgo + gomermaidgo + gohighlightgo) is installed.\n\n" +
+            "Select a .md, .mmd or source file in Finder and press Space. To turn the extension on or off, open " +
             "System Settings: General → Login Items & Extensions → Quick Look.")
         text.frame = NSRect(x: 24, y: 24, width: 432, height: 132)
 

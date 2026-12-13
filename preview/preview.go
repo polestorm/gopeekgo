@@ -1,6 +1,7 @@
 // Package preview builds the HTML page of the gopeekgo Quick Look preview for a Markdown file. gomdgo
 // converts the document to HTML, gomermaidgo draws the code blocks marked "mermaid" as SVG, and
-// gohighlightgo colours the other code blocks (unless the program is built with the nohighlight tag).
+// gohighlightgo colours the other code blocks (unless the program is built with the nohighlight tag). File
+// does the same for a file that is one Mermaid diagram or source code.
 //
 // The package needs neither cgo nor macOS, so the page can be built and tested anywhere; the Quick Look
 // extension calls it through the bridge command, and cmd/gopeekgo-render writes the same page from the
@@ -49,12 +50,17 @@ func Page(src []byte, title string) (out []byte) {
 		return failure(title, err.Error(), "")
 	}
 
-	out = head(title)
+	return page(title, body, len(src), elapsed)
+}
+
+// page wraps the body in the complete document, with the footer.
+func page(title string, body []byte, size int, elapsed time.Duration) []byte {
+	out := head(title)
 	out = append(out, "<main>\n"...)
 	out = append(out, body...)
 	out = append(out, "</main>\n"...)
 	out = fmt.Appendf(out, "<footer>GoPeekGo %s · %s · %d B → %d B · %s</footer>\n",
-		Version, libraries, len(src), len(body), elapsed.Round(10*time.Microsecond))
+		Version, libraries, size, len(body), elapsed.Round(10*time.Microsecond))
 	return append(out, "</body>\n</html>\n"...)
 }
 

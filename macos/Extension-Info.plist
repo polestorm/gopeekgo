@@ -9,8 +9,8 @@
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 	<key>CFBundleName</key><string>GopeekgoExtension</string>
 	<key>CFBundlePackageType</key><string>XPC!</string>
-	<key>CFBundleShortVersionString</key><string>0.1.0</string>
-	<key>CFBundleVersion</key><string>1</string>
+	<key>CFBundleShortVersionString</key><string>0.2.0</string>
+	<key>CFBundleVersion</key><string>2</string>
 	<key>LSMinimumSystemVersion</key><string>13.0</string>
 	<key>NSExtension</key>
 	<dict>
@@ -20,6 +20,68 @@
 			<key>QLSupportedContentTypes</key>
 			<array>
 				<string>net.daringfireball.markdown</string>
+				<string>com.polestorm.gopeekgo.mermaid</string>
+				<string>com.polestorm.gopeekgo.source</string>
+				<string>public.css</string>
+				<string>public.toml</string>
+				<string>public.yaml</string>
+				<string>public.xml</string>
+				<string>public.ada-source</string>
+				<string>com.apple.applescript.text</string>
+				<string>public.nasm-assembly-source</string>
+				<string>public.assembly-source</string>
+				<string>public.c-source</string>
+				<string>public.c-header</string>
+				<string>public.c-source.preprocessed</string>
+				<string>public.lex-source</string>
+				<string>public.yacc-source</string>
+				<string>public.precompiled-c-header</string>
+				<string>com.apple.clips-source</string>
+				<string>public.c-plus-plus-source</string>
+				<string>public.c-plus-plus-header</string>
+				<string>public.c-plus-plus-inline-header</string>
+				<string>public.c-plus-plus-source.preprocessed</string>
+				<string>public.csh-script</string>
+				<string>public.tcsh-script</string>
+				<string>public.patch-file</string>
+				<string>public.fortran-source</string>
+				<string>public.fortran-77-source</string>
+				<string>public.fortran-90-source</string>
+				<string>public.fortran-95-source</string>
+				<string>org.khronos.glsl-source</string>
+				<string>org.khronos.glsl.fragment-shader</string>
+				<string>org.khronos.glsl.vertex-shader</string>
+				<string>com.microsoft.hlsl</string>
+				<string>com.sun.java-source</string>
+				<string>com.netscape.javascript-source</string>
+				<string>public.json</string>
+				<string>public.geojson</string>
+				<string>public.ndjson</string>
+				<string>public.make-source</string>
+				<string>com.apple.metal</string>
+				<string>public.objective-c-source</string>
+				<string>public.objective-c-plus-plus-source</string>
+				<string>public.opencl-source</string>
+				<string>public.pascal-source</string>
+				<string>public.perl-script</string>
+				<string>public.php-script</string>
+				<string>public.pkl-source</string>
+				<string>public.protobuf-source</string>
+				<string>public.python-script</string>
+				<string>com.apple.rez-source</string>
+				<string>public.ruby-script</string>
+				<string>public.shell-script</string>
+				<string>public.bash-script</string>
+				<string>public.ksh-script</string>
+				<string>public.zsh-script</string>
+				<string>com.apple.terminal.shell-script</string>
+				<string>org.iso.sql</string>
+				<string>public.swift-source</string>
+				<string>com.microsoft.typescript</string>
+				<string>com.apple.xcode.entitlements-property-list</string>
+				<string>com.apple.dt.interfacebuilder.document.storyboard</string>
+				<string>com.apple.interfacebuilder.document.cocoa</string>
+				<string>com.microsoft.ini</string>
 			</array>
 			<key>QLSupportsSearchableItems</key><false/>
 		</dict>

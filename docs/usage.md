@@ -4,7 +4,7 @@
 
 ## The Quick Look extension
 
-Requires macOS 13 or newer, Go 1.22 or newer with cgo, and the Xcode command line tools. No Xcode project is
+Requires macOS 13 or newer, Go 1.26 or newer with cgo, and the Xcode command line tools. No Xcode project is
 needed.
 
 ```sh
@@ -15,7 +15,7 @@ qlmanage -p README.md                      # show a preview without Finder
 ```
 
 The application, GoPeekGo, is built for the architecture of the machine and signed ad hoc, for use on that machine. Its
-only job is to carry the extension; it shows a short note when opened. The footer of every preview ("GoPeekGo 0.1.0 · …") names the
+only job is to carry the extension; it shows a short note when opened. The footer of every preview ("GoPeekGo 0.2.0 · …") names the
 version and the libraries, so you can tell which preview you are looking at.
 
 macOS uses one preview extension per file type. If another Markdown preview is installed, turn it off in System
@@ -28,6 +28,20 @@ pluginkit -e use    -i org.sbarex.QLMarkdown.QLExtension      # back on
 qlmanage -r
 ```
 
+## File types
+
+- Markdown: `.md`, `.markdown`.
+- Mermaid: `.mmd`, `.mermaid`, the whole file as one diagram.
+- Source code, with colours: 297 extensions, both those macOS has no preview for (`.go`, `.rs`, `.cs`, `.kt`, `.yaml`,
+  `.toml`, `.css`) and those it shows as plain text (`.py`, `.js`, `.json`, `.swift`, `.c`, `.java`, `.sql`, `.xml`,
+  `.pas`). The full list is in [`preview/formats.go`](../preview/formats.go).
+
+HTML, SVG, CSV, `.txt` and property lists stay with the system preview. `.ts` is not covered, because macOS takes it for a
+video ([ADR 0006](adr/0006-mermaid-and-source-files.md)).
+
+Files are read as UTF-8, or UTF-16 with a byte order mark. Other text is read as windows-1250 or ISO-8859-2: an XML
+declaration decides (it can also name windows-1252 or ISO-8859-1), and without one the Polish letters in the text.
+
 ## The command line
 
 `gopeekgo-render` writes the page the extension returns, so the preview can be opened in a browser, compared or
@@ -37,6 +51,7 @@ measured. It runs anywhere Go runs; it needs no cgo.
 go install github.com/polestorm/gopeekgo/cmd/gopeekgo-render@latest
 gopeekgo-render notes.md > notes.html
 gopeekgo-render < notes.md > notes.html
+gopeekgo-render diagram.mmd > diagram.html     # the extension selects the kind of page
 gopeekgo-render -version
 go install -tags nohighlight github.com/polestorm/gopeekgo/cmd/gopeekgo-render@latest   # without highlighting
 ```
@@ -62,4 +77,4 @@ Not yet: images with relative paths, math, YAML front matter as metadata, a univ
 ## Go package
 
 `github.com/polestorm/gopeekgo/preview` builds the page: `preview.Page(src, title)` returns a complete HTML
-document and never fails. The API may change before version 1.0.
+document and never fails; `preview.File(src, name)` also handles Mermaid and source files, by the extension. The API may change before version 1.0.

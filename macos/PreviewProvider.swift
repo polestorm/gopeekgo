@@ -2,7 +2,7 @@ import Cocoa
 import Quartz
 import UniformTypeIdentifiers
 
-// The Quick Look extension: reads a Markdown file and returns the HTML page built by gomdgo, gomermaidgo
+// The Quick Look extension: reads a Markdown, Mermaid or source file and returns the HTML page built by gomdgo, gomermaidgo
 // and gohighlightgo (the Go archive, functions from bridge.h). The system shows the HTML, so there is no view.
 final class PreviewProvider: QLPreviewProvider, QLPreviewingController {
     func providePreview(for request: QLFilePreviewRequest) async throws -> QLPreviewReply {

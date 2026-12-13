@@ -6,14 +6,15 @@
 
 - `go test ./...`: package `preview` (the page contains the Markdown output and the diagram; a diagram error does
   not stop the preview; raw HTML does not reach the page; code blocks are highlighted and a block in an unknown
-  language stays safe plain text; `preview.Version` equals `CFBundleShortVersionString` in both `Info.plist`
+  language stays safe plain text; the kind of page follows the extension, and the extensions declared in `App-Info.plist`
+  match the list in the code; windows-1250, ISO-8859-2 and UTF-16 text is decoded; `preview.Version` equals `CFBundleShortVersionString` in both `Info.plist`
   files).
 - `go test ./tools/bench`: the input of the comparison is byte for byte the one listed in
   `testdata/SHA256SUMS`, and every file in `testdata/bench` and `testdata/features` is listed.
 - `go test -tags nohighlight ./...`: the same without highlighting (the test checks that a code block is plain
   text).
 - The macOS part is checked by hand: `macos/build.sh install`, then `qlmanage -p file.md` or Space in Finder. The
-  footer of the page ("GoPeekGo 0.1.0 · gomdgo + gomermaidgo + gohighlightgo · size · time") shows that the
+  footer of the page ("GoPeekGo 0.2.0 · gomdgo + gomermaidgo + gohighlightgo · size · time") shows that the
   preview comes from this extension, and from which variant.
 
 ## Comparison measurements: gopeekgo and QLMarkdown
@@ -24,13 +25,38 @@ input (with checksums), the method and the limits are described in [`benchmark.m
 of the comparison in `README.md` must come from a row of this section; measurements made in another way are not
 published. The advantage is `(QLMarkdown − gopeekgo) / QLMarkdown × 100%`.
 
+### 2026-12-13, version 0.2.0, gomermaidgo v0.2.0
+
+The working tree of version 0.2.0 on `85e24d4`: previews of Mermaid and source files (ADR 0006) and all 33 diagram
+types of gomermaidgo v0.2.0. Same tool, input and flags as in the run below. Environment: Apple M4, macOS 27.0.1,
+**battery power** (the earlier runs were on mains power; both programs ran in the same conditions), Go 1.26.6, gomdgo
+v0.1.1, gohighlightgo v0.1.2, QLMarkdown 1.5.7, 15 runs per cell. This section is the source of the README table.
+
+| input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| `document.md` | 24,499 B | 3.5 ms (3.3 ms) | 22.1 ms (21.5 ms) | 84% | 8.7 MB | 21.8 MB | 60% |
+| `diagram.md` | 202 B | 3.4 ms (3.3 ms) | 17.6 ms (16.7 ms) | 81% | 9.4 MB | 18.4 MB | 49% |
+| 55 × `document.md` | 1,347,445 B | 16.4 ms (15.8 ms) | 214.0 ms (210.3 ms) | 92% | 33.3 MB | 59.6 MB | 44% |
+| `code.md` | 15,429 B | 3.9 ms (3.7 ms) | 49.1 ms (48.2 ms) | 92% | 9.1 MB | 21.3 MB | 57% |
+| 87 × `code.md` | 1,342,323 B | 30.9 ms (30.6 ms) | 2,211.7 ms (2,203.9 ms) | 99% | 43.6 MB | 57.3 MB | 24% |
+
+| size on disk | gopeekgo | QLMarkdown | advantage |
+|---|--:|--:|--:|
+| application, sum of file sizes | 8,255,608 B | 63,896,352 B | 87% |
+| extension bundle `.appex` | 8,167,680 B | 11,453,601 B | 29% |
+| extension executable, arm64 slice | 8,161,504 B | 5,426,192 B | −50% |
+
+The executable grew by 987,456 B since 0.1.0. With `-tags nohighlight`: 2.8, 2.7, 14.6, 2.4 and 10.2 ms; 7.1, 7.7, 31.3,
+6.8 and 18.9 MB; application 7,774,152 B, executable 7,680,048 B, so highlighting adds 481,456 B. The feature
+probe (`tools/features`) gives the same results as in version 0.1.0 with the fixed flags.
+
 ### 2026-11-26, version 0.1.0, QLMarkdown 1.5.7 with fixed flags, application built by the tool
 
 The first run in which the results do not depend on the machine's setup: QLMarkdown gets the fixed flags of
 `tools/internal/rival` (its saved settings plus `--alert on`, appearance light), the size rows measure the
 application `tools/bench` builds from the tree, and `testdata/SHA256SUMS` pins the input. Environment: Apple M4,
 macOS 27.0.1, mains power, Go 1.26.6, gomdgo v0.1.1, gomermaidgo v0.1.0, gohighlightgo v0.1.2, 15 runs per cell.
-This section is the source of the README table.
+This section was the source of the README table of version 0.1.0.
 
 | input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
 |---|--:|--:|--:|--:|--:|--:|--:|

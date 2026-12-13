@@ -5,7 +5,7 @@ the files in this repository. If you maintain one of the compared projects and g
 
 ## Repeat it
 
-Requirements: macOS, Go 1.22 or newer, this repository, and the other project installed (QLMarkdown puts its
+Requirements: macOS, Go 1.26 or newer, this repository, and the other project installed (QLMarkdown puts its
 command-line converter in `/Applications/QLMarkdown.app/Contents/Resources/qlmarkdown_cli`) and the Xcode
 command line tools: for the size rows `tools/bench` builds the gopeekgo application itself with
 `macos/build.sh` (same build tags, not installed, removed afterwards), so what is installed does not matter.

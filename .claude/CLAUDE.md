@@ -7,7 +7,8 @@ Cel właściciela: testować nasze biblioteki na każdym pliku, jaki ma pod ręk
 prawdziwych konsumentów wydanych wersji.
 
 Stan (2026-11-26): **wydana wersja 0.1.0, repozytorium publiczne** (ADR 0004; ADR 0003, uzupełnienie: przed
-24 h fuzzingu `gohighlightgo`, wynik do dopisania). Kolorowanie z `gohighlightgo` v0.1.2 włączone; polecenie `cmd/gopeekgo-render` daje tę samą stronę
+24 h fuzzingu `gohighlightgo`, wynik do dopisania). Wersja 0.2.0 (ADR 0006, 0007): podgląd plików Mermaid i kodu,
+`gomermaidgo` v0.2.0, Go 1.26. Kolorowanie z `gohighlightgo` v0.1.2 włączone; polecenie `cmd/gopeekgo-render` daje tę samą stronę
 co rozszerzenie. Zainstalowany lokalnie w `~/Applications/GoPeekGo.app`.
 Zacznij od `README.md`, potem `docs/adr/0001-scope-and-build.md`, `docs/roadmap.md`, `docs/testing.md`.
 Układ repozytorium i README trzymają schemat publicznych bibliotek rodziny (ADR 0002): w korzeniu tylko
@@ -18,6 +19,8 @@ Układ repozytorium i README trzymają schemat publicznych bibliotek rodziny (AD
 - `preview/`: `preview.Page(src, title)` buduje kompletną stronę HTML (czyste Go, testy bez macOS);
   `style.css` jest wbudowany przez `embed`. `Page` nie zwraca błędu: błąd diagramu trafia na stronę w miejscu
   diagramu, panika biblioteki zamienia się w stronę ze śladem stosu (to sygnał błędu do zgłoszenia w bibliotece).
+- `preview/formats.go`: `preview.File(src, name)` wybiera stronę po rozszerzeniu (Markdown, Mermaid, kod źródłowy;
+  ADR 0006). Lista rozszerzeń musi się zgadzać z `macos/App-Info.plist` (test).
 - `bridge/`: `GopeekgoPreview` i `GopeekgoFree` eksportowane do C; deklaracje dla Swifta są w `macos/bridge.h`
   i muszą się zgadzać z `bridge/main.go`.
 - `macos/`: `PreviewProvider.swift` (rozszerzenie, podgląd oparty na danych: oddaje systemowi gotowy HTML),
@@ -40,7 +43,7 @@ inne zostaje małymi literami. Identyfikatory paczek: `com.polestorm.gopeekgo` i
 
 ## Zależności
 
-- `go.mod` wskazuje wydane wersje: `gomdgo` v0.1.1, `gomermaidgo` v0.1.0 i `gohighlightgo` v0.1.2, bez `replace`. To celowe: projekt
+- `go.mod` wskazuje wydane wersje: `gomdgo` v0.1.1, `gomermaidgo` v0.2.0 i `gohighlightgo` v0.1.2, bez `replace`. To celowe: projekt
   sprawdza publiczne API tak, jak widzi je odbiorca. Wersji `gomdgo` v0.1.0 nie używamy: jej znacznik został
   przesunięty po wydaniu i ma dwie różne treści (`../gomdgo/docs/adr/0017-version-0.1.1-and-immutable-tags.md`).
 - Żeby obejrzeć niewydaną zmianę biblioteki, użyj lokalnie `go.work` (`go work init . ../gomdgo`) i nie

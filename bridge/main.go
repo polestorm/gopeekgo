@@ -15,12 +15,13 @@ import (
 	"github.com/polestorm/gopeekgo/preview"
 )
 
-// GopeekgoPreview returns the HTML page for the Markdown source of n bytes at src. The length of the
+// GopeekgoPreview returns the HTML page for a file called title (its extension selects Markdown, Mermaid or
+// source code) with the n bytes at src. The length of the
 // result is stored in outLen; the caller frees the result with GopeekgoFree.
 //
 //export GopeekgoPreview
 func GopeekgoPreview(src *C.char, n C.int, title *C.char, outLen *C.int) *C.char {
-	page := preview.Page(C.GoBytes(unsafe.Pointer(src), n), C.GoString(title))
+	page := preview.File(C.GoBytes(unsafe.Pointer(src), n), C.GoString(title))
 	*outLen = C.int(len(page))
 	return (*C.char)(C.CBytes(page))
 }

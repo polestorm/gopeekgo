@@ -4,7 +4,8 @@ GoPeekGo (module `gopeekgo`) is a Quick Look preview of Markdown files on macOS,
 `.md` file in Finder and press Space. [gomdgo](https://github.com/polestorm/gomdgo) turns CommonMark and GFM into HTML,
 [gomermaidgo](https://github.com/polestorm/gomermaidgo) draws ` ```mermaid ` blocks as SVG and
 [gohighlightgo](https://github.com/polestorm/gohighlightgo) colours the code, all inside the extension: no
-JavaScript, no helper process, no network.
+JavaScript, no helper process, no network. It also previews Mermaid files (`.mmd`, `.mermaid`) and, with colours,
+source files such as `.go`, `.py`, `.json`, `.xml` or `.yaml` ([file types](docs/usage.md#file-types)).
 
 ```sh
 macos/build.sh install                                                # the Quick Look extension
@@ -15,8 +16,8 @@ go install github.com/polestorm/gopeekgo/cmd/gopeekgo-render@latest   # the same
 
 Compared with a popular free and open-source competitor (details in [Comparison](#comparison)):
 
-- **Fast**: 80–99% less time than the competitor's converter on the five test inputs.
-- **Small**: an 89% smaller application, and 25–63% less memory on every input.
+- **Fast**: 81–99% less time than the competitor's converter on the five test inputs.
+- **Small**: an 87% smaller application, and 24–60% less memory on every input.
 - **No scripts in the preview**: diagrams are drawn as SVG and code is highlighted while the page is built, so
   the page has no `<script>` and loads no library from the network.
 - **Safe by default**: raw HTML from the document is shown as text and `javascript:` links are removed.
@@ -24,8 +25,8 @@ Compared with a popular free and open-source competitor (details in [Comparison]
   source of the block; the rest of the page is still shown.
 
 Where it is weaker than the competition: no math, emoji shortcodes, YAML front matter, images with relative
-paths or settings, and fewer Mermaid diagram types. It is built from source for the architecture of the machine
-and signed ad hoc, and its extension executable is 32% larger.
+paths or settings. It is built from source for the architecture of the machine
+and signed ad hoc, and its extension executable is 50% larger.
 
 ## Contents
 
@@ -38,23 +39,23 @@ and signed ad hoc, and its extension executable is 32% larger.
 
 ## Comparison
 
-| | GoPeekGo 0.1.0[^medals] | QLMarkdown 1.5.7 |
+| | GoPeekGo 0.2.0[^medals] | QLMarkdown 1.5.7 |
 |---|:---:|:---:|
-| Application on disk[^size] | 7.3 MB 🥇 | 63.9 MB |
-| Extension executable, arm64 | 7.2 MB | 5.4 MB 🥇 |
-| Time, 24 kB document[^bench] | 3.7 ms 🥇 | 21.4 ms |
-| Time, 0.2 kB with a diagram | 3.3 ms 🥇 | 17.0 ms |
-| Time, 1.3 MB document | 15.9 ms 🥇 | 212.1 ms |
-| Time, 15 kB of code in 19 languages | 3.7 ms 🥇 | 48.3 ms |
-| Time, 1.3 MB of code | 31 ms 🥇 | 2,207 ms |
-| Peak memory, 24 kB document | 8.0 MB 🥇 | 21.8 MB |
-| Peak memory, 1.3 MB document | 32.8 MB 🥇 | 59.6 MB |
-| Peak memory, 1.3 MB of code | 42.9 MB 🥇 | 57.2 MB |
+| Application on disk[^size] | 8.3 MB 🥇 | 63.9 MB |
+| Extension executable, arm64 | 8.2 MB | 5.4 MB 🥇 |
+| Time, 24 kB document[^bench] | 3.5 ms 🥇 | 22.1 ms |
+| Time, 0.2 kB with a diagram | 3.4 ms 🥇 | 17.6 ms |
+| Time, 1.3 MB document | 16.4 ms 🥇 | 214.0 ms |
+| Time, 15 kB of code in 19 languages | 3.9 ms 🥇 | 49.1 ms |
+| Time, 1.3 MB of code | 31 ms 🥇 | 2,212 ms |
+| Peak memory, 24 kB document | 8.7 MB 🥇 | 21.8 MB |
+| Peak memory, 1.3 MB document | 33.3 MB 🥇 | 59.6 MB |
+| Peak memory, 1.3 MB of code | 43.6 MB 🥇 | 57.3 MB |
 | Tables, task lists, strikethrough, `www.` links, footnotes, heading identifiers[^feat] | yes | yes |
 | Syntax highlighting | yes | yes |
 | GitHub alerts (`> [!NOTE]`) | yes | yes |
 | Mermaid diagrams | drawn as SVG while the page is built | drawn by Mermaid.js in the preview |
-| Mermaid diagram types[^types] | 24 of 33 | all of Mermaid 12.0 🥇 |
+| Mermaid diagram types[^types] | 33 of 33 | all of Mermaid 12.0 |
 | Scripts in the page | none 🥇 | Mermaid.js and MathJax, from `cdn.jsdelivr.net` (or embedded, a setting) |
 | Math | no | yes 🥇 |
 | YAML front matter | read as Markdown | shown as metadata 🥇 |
@@ -79,14 +80,14 @@ different results, please open an issue.
 [^bench]: Whole process of each project's command-line converter (`gopeekgo-render`, which writes exactly the
     page the extension returns, and `qlmarkdown_cli` from the QLMarkdown bundle) on the frozen files in
     [`testdata/bench/`](testdata/bench/); median of 15 runs, peak memory from `getrusage`. `go run ./tools/bench`,
-    2026-11-26, Apple M4. GoPeekGo's time includes drawing the diagram; QLMarkdown's does not, because
+    2026-12-13, Apple M4. GoPeekGo's time includes drawing the diagram; QLMarkdown's does not, because
     Mermaid.js draws it later in the preview. [More](docs/benchmark.md)
 [^feat]: The feature rows come from `go run ./tools/features`: one small file per feature in
     [`testdata/features/`](testdata/features/), converted by both programs, and a fixed rule that reads the page.
     QLMarkdown runs with a fixed set of flags, the same on every machine
     ([`tools/internal/rival`](tools/internal/rival/rival.go)), so the settings saved in its application do not
     matter.
-[^types]: Mermaid 12.2 recognises 33 diagram types; gomermaidgo draws 24 of them
+[^types]: Mermaid 12.2 recognises 33 diagram types; gomermaidgo v0.2.0 draws all of them, in a documented subset of the syntax
     ([its comparison](https://github.com/polestorm/gomermaidgo#comparison)). QLMarkdown runs Mermaid 12.0 itself.
 [^img]: GoPeekGo leaves the address in the page, and a Quick Look preview built from data cannot load it.
 [^pop]: Stars and forks on 2026-11-25. The last release of QLMarkdown is from 2026-10-02. Architectures,
@@ -97,7 +98,8 @@ different results, please open an issue.
 - [`docs/usage.md`](docs/usage.md): installing and using the preview and the command.
 - [`docs/benchmark.md`](docs/benchmark.md): how the comparison is measured, with the input files.
 - [`docs/testing.md`](docs/testing.md): tests and the results of every measurement.
-- [`docs/adr/`](docs/adr/): decisions; [`docs/roadmap.md`](docs/roadmap.md): what is done and what is next.
+- [`docs/adr/`](docs/adr/): decisions; [`docs/roadmap.md`](docs/roadmap.md): what is done and what is next;
+  [`docs/CHANGELOG.md`](docs/CHANGELOG.md): the changes in each version.
 
 ## License
 
