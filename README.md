@@ -26,7 +26,7 @@ Compared with a popular free and open-source competitor (details in [Comparison]
 
 Where it is weaker than the competition: no math, emoji shortcodes, YAML front matter, images with relative
 paths or settings. It is built from source for the architecture of the machine
-and signed ad hoc, and its extension executable is 50% larger.
+and signed ad hoc, and its extension executable is 51% larger.
 
 ## Contents
 
@@ -39,18 +39,18 @@ and signed ad hoc, and its extension executable is 50% larger.
 
 ## Comparison
 
-| | GoPeekGo 0.2.0[^medals] | QLMarkdown 1.5.7 |
+| | GoPeekGo 0.2.1[^medals] | QLMarkdown 1.5.7 |
 |---|:---:|:---:|
 | Application on disk[^size] | 8.3 MB 🥇 | 63.9 MB |
 | Extension executable, arm64 | 8.2 MB | 5.4 MB 🥇 |
-| Time, 24 kB document[^bench] | 3.5 ms 🥇 | 21.8 ms |
-| Time, 0.2 kB with a diagram | 3.4 ms 🥇 | 17.6 ms |
-| Time, 1.3 MB document | 16.5 ms 🥇 | 209.7 ms |
-| Time, 15 kB of code in 19 languages | 3.6 ms 🥇 | 47.9 ms |
-| Time, 1.3 MB of code | 31 ms 🥇 | 2,226 ms |
+| Time, 24 kB document[^bench] | 3.6 ms 🥇 | 22.1 ms |
+| Time, 0.2 kB with a diagram | 3.4 ms 🥇 | 17.5 ms |
+| Time, 1.3 MB document | 16.3 ms 🥇 | 219.1 ms |
+| Time, 15 kB of code in 19 languages | 3.8 ms 🥇 | 49.5 ms |
+| Time, 1.3 MB of code | 32 ms 🥇 | 2,211 ms |
 | Peak memory, 24 kB document | 8.7 MB 🥇 | 21.8 MB |
-| Peak memory, 1.3 MB document | 33.4 MB 🥇 | 59.6 MB |
-| Peak memory, 1.3 MB of code | 43.7 MB 🥇 | 57.2 MB |
+| Peak memory, 1.3 MB document | 33.6 MB 🥇 | 59.7 MB |
+| Peak memory, 1.3 MB of code | 43.8 MB 🥇 | 57.2 MB |
 | Tables, task lists, strikethrough, `www.` links, footnotes, heading identifiers[^feat] | yes | yes |
 | Syntax highlighting | yes | yes |
 | GitHub alerts (`> [!NOTE]`) | yes | yes |
@@ -80,14 +80,14 @@ different results, please open an issue.
 [^bench]: Whole process of each project's command-line converter (`gopeekgo-render`, which writes exactly the
     page the extension returns, and `qlmarkdown_cli` from the QLMarkdown bundle) on the frozen files in
     [`testdata/bench/`](testdata/bench/); median of 15 runs, peak memory from `getrusage`. `go run ./tools/bench`,
-    2026-12-13, Apple M4. GoPeekGo's time includes drawing the diagram; QLMarkdown's does not, because
+    2026-12-14, Apple M4. GoPeekGo's time includes drawing the diagram; QLMarkdown's does not, because
     Mermaid.js draws it later in the preview. [More](docs/benchmark.md)
 [^feat]: The feature rows come from `go run ./tools/features`: one small file per feature in
     [`testdata/features/`](testdata/features/), converted by both programs, and a fixed rule that reads the page.
     QLMarkdown runs with a fixed set of flags, the same on every machine
     ([`tools/internal/rival`](tools/internal/rival/rival.go)), so the settings saved in its application do not
     matter.
-[^types]: Mermaid 12.2 recognises 33 diagram types; gomermaidgo v0.2.0 draws all of them, in a documented subset of the syntax
+[^types]: Mermaid 12.2 recognises 33 diagram types; gomermaidgo v0.3.0 draws all of them, in a documented subset of the syntax
     ([its comparison](https://github.com/polestorm/gomermaidgo#comparison)). QLMarkdown runs Mermaid 12.0 itself.
 [^img]: GoPeekGo leaves the address in the page, and a Quick Look preview built from data cannot load it.
 [^pop]: Stars and forks on 2026-11-25. The last release of QLMarkdown is from 2026-10-02. Architectures,

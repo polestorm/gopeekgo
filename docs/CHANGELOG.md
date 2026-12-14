@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.1 (2026-12-14)
+
+### Changed
+
+- gomermaidgo v0.3.0: very dense graphs are drawn several times faster; `click … href` makes a flowchart node a link in
+  the page, but Quick Look does not open such links, as it does not open other links to local files.
+- gohighlightgo v0.2.0: the colours of a few words of Cassandra CQL and UnrealScript no longer differ between runs.
+
 ## v0.2.0 (2026-12-13)
 
 ### Added

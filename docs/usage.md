@@ -15,7 +15,7 @@ qlmanage -p README.md                      # show a preview without Finder
 ```
 
 The application, GoPeekGo, is built for the architecture of the machine and signed ad hoc, for use on that machine. Its
-only job is to carry the extension; it shows a short note when opened. The footer of every preview ("GoPeekGo 0.2.0 · …") names the
+only job is to carry the extension; it shows a short note when opened. The footer of every preview ("GoPeekGo 0.2.1 · …") names the
 version and the libraries, so you can tell which preview you are looking at.
 
 macOS uses one preview extension per file type. If another Markdown preview is installed, turn it off in System
@@ -69,6 +69,8 @@ go install -tags nohighlight github.com/polestorm/gopeekgo/cmd/gopeekgo-render@l
 - Light and dark appearance, following the system.
 - Printing (from a browser, with the page of `gopeekgo-render`): light colours always, long code lines wrapped,
   wide tables shrunk to the page, diagrams scaled to its width.
+- Relative links to other files do not open: Quick Look gives an extension that returns a page no way to say where
+  the document is or to handle a click.
 - Raw HTML from the document is shown as text, and `javascript:` links are removed. The page has no scripts;
   its stylesheet and diagrams are inline.
 

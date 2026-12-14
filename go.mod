@@ -4,7 +4,7 @@ go 1.26
 
 require (
 	github.com/polestorm/gomdgo v0.1.1
-	github.com/polestorm/gomermaidgo v0.2.0
+	github.com/polestorm/gomermaidgo v0.3.0
 )
 
-require github.com/polestorm/gohighlightgo v0.1.2
+require github.com/polestorm/gohighlightgo v0.2.0

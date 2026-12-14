@@ -14,7 +14,7 @@
 - `go test -tags nohighlight ./...`: the same without highlighting (the test checks that a code block is plain
   text).
 - The macOS part is checked by hand: `macos/build.sh install`, then `qlmanage -p file.md` or Space in Finder. The
-  footer of the page ("GoPeekGo 0.2.0 · gomdgo + gomermaidgo + gohighlightgo · size · time") shows that the
+  footer of the page ("GoPeekGo 0.2.1 · gomdgo + gomermaidgo + gohighlightgo · size · time") shows that the
   preview comes from this extension, and from which variant.
 
 ## Comparison measurements: gopeekgo and QLMarkdown
@@ -25,12 +25,40 @@ input (with checksums), the method and the limits are described in [`benchmark.m
 of the comparison in `README.md` must come from a row of this section; measurements made in another way are not
 published. The advantage is `(QLMarkdown − gopeekgo) / QLMarkdown × 100%`.
 
+### 2026-12-14, version 0.2.1, gomermaidgo v0.3.0 and gohighlightgo v0.2.0
+
+The working tree of version 0.2.1 on `6b15132`: only the two libraries changed. Same tool, input and flags as in the runs
+below. Environment: Apple M4, macOS 27.0.1, mains power, Go 1.26.6, gomdgo v0.1.1, QLMarkdown 1.5.7, 15 runs per cell,
+other programs open on the machine (load average 2.4–2.9). This section is the source of the README table.
+
+| input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| `document.md` | 24,499 B | 3.6 ms (3.3 ms) | 22.1 ms (21.4 ms) | 84% | 8.7 MB | 21.8 MB | 60% |
+| `diagram.md` | 202 B | 3.4 ms (3.3 ms) | 17.5 ms (16.7 ms) | 81% | 9.4 MB | 18.3 MB | 49% |
+| 55 × `document.md` | 1,347,445 B | 16.3 ms (15.8 ms) | 219.1 ms (213.8 ms) | 93% | 33.6 MB | 59.7 MB | 44% |
+| `code.md` | 15,429 B | 3.8 ms (3.6 ms) | 49.5 ms (49.0 ms) | 92% | 9.5 MB | 21.3 MB | 55% |
+| 87 × `code.md` | 1,342,323 B | 31.7 ms (30.9 ms) | 2,210.6 ms (2,195.9 ms) | 99% | 43.8 MB | 57.2 MB | 24% |
+
+| size on disk | gopeekgo | QLMarkdown | advantage |
+|---|--:|--:|--:|
+| application, sum of file sizes | 8,274,920 B | 63,896,352 B | 87% |
+| extension bundle `.appex` | 8,186,992 B | 11,453,601 B | 29% |
+| extension executable, arm64 slice | 8,180,816 B | 5,426,192 B | −51% |
+
+This is the second run. The first, minutes earlier, gave 3.7, 4.0, 16.4, 3.6 and 30.9 ms; its 4.0 ms for `diagram.md`
+(77% less than QLMarkdown) led to a check against version 0.2.0: 300 runs of each program, alternating, done twice, gave
+3.70 and 3.80 ms for 0.2.0 and 3.71 and 3.81 ms for 0.2.1, so the speed did not change. The check was a one-off script
+and is not part of the comparison. For the three small inputs both versions write the same page, apart from the footer.
+
+With `-tags nohighlight`: 2.8, 2.7, 14.9, 2.4 and 10.7 ms; 7.0, 7.7, 31.3, 6.7 and 19.0 MB; application 7,792,456 B,
+executable 7,698,352 B, so highlighting adds 482,464 B. The feature probe gives the same results as before.
+
 ### 2026-12-13, version 0.2.0, mains power
 
 Commit `6076523` (the release 0.2.0), same tool, input and flags as in the runs below, repeated because the first run of
 the day was on battery power. Environment: Apple M4, macOS 27.0.1, **mains power**, Go 1.26.6, gomdgo v0.1.1,
 gomermaidgo v0.2.0, gohighlightgo v0.1.2, QLMarkdown 1.5.7, 15 runs per cell, other programs open on the machine
-(load average 1.9 at the start). This section is the source of the README table.
+(load average 1.9 at the start). This section was the source of the README table of version 0.2.0 on `main`.
 
 | input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
 |---|--:|--:|--:|--:|--:|--:|--:|
@@ -208,7 +236,7 @@ details in the [test log of gohighlightgo](https://github.com/polestorm/gohighli
 | `eb1d318` | M6 (darwin/arm64), 2026-12-03 – 04 | 24 core hours, ok | failure after 111 s: the same panic for `COALESCE` |
 | `2f5d777`, with the fix | M5 Pro (darwin/arm64), 2026-12-04 | 24 core hours (4 h × 6), 64,192,276 execs, ok | 24 core hours (4 h × 6), 3,316,930,406 execs, ok |
 
-**None of these commits is v0.1.2, the version in `go.mod`**: the library changed after it (words in two classes,
-`extends`), and there is no release with the fix yet. The panic concerns only definitions passed to `Register`, came
+Version 0.2.1 uses gohighlightgo v0.2.0, the first release with the fix. **None of these commits is v0.1.2, the version in
+gopeekgo 0.1.0 and 0.2.0**: the library changed after it (words in two classes, `extends`). The panic concerns only definitions passed to `Register`, came
 with a check that v0.1.2 does not have, and gopeekgo does not call `Register`. What v0.1.2 does have is a class that
 depends on map order for a few words of Cassandra CQL and UnrealScript: their colour can differ between runs.
