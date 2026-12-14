@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- gomermaidgo v0.3.1: the label of a flowchart node with a link is blue and underlined.
+
 ## v0.2.1 (2026-12-14)
 
 ### Changed

@@ -2,5 +2,5 @@ github.com/polestorm/gohighlightgo v0.2.0 h1:fvjYV/aEEQiEO6hel1jFnyxc9m5W3d6J/Dk
 github.com/polestorm/gohighlightgo v0.2.0/go.mod h1:H/LEyYqOsManx4xlCzxSXtESSxY9RIJXCeKmOF6rK5E=
 github.com/polestorm/gomdgo v0.1.1 h1:+00m3s88m3pTqQJNOoNFyBKT7Ry7K6oIA2uXRTW5jmE=
 github.com/polestorm/gomdgo v0.1.1/go.mod h1:Qy+mfOUUk8FYN/Er2u7TtOm9w/ErCeKeuMqdkQxcngg=
-github.com/polestorm/gomermaidgo v0.3.0 h1:XrvzzlrXFK+57O1CvLy4slJHv/qmgp+lzWI0JH7EtDw=
-github.com/polestorm/gomermaidgo v0.3.0/go.mod h1:qhVUBEjnD82MhOI05C/DWpdNNdNn3kcSuDHzMjcTPBU=
+github.com/polestorm/gomermaidgo v0.3.1 h1:hu6+wfIvH8R+KJNL2Iy3myt2hG9i6X+54aDVRNVy0XI=
+github.com/polestorm/gomermaidgo v0.3.1/go.mod h1:qhVUBEjnD82MhOI05C/DWpdNNdNn3kcSuDHzMjcTPBU=

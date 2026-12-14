@@ -43,7 +43,7 @@ inne zostaje małymi literami. Identyfikatory paczek: `com.polestorm.gopeekgo` i
 
 ## Zależności
 
-- `go.mod` wskazuje wydane wersje: `gomdgo` v0.1.1, `gomermaidgo` v0.3.0 i `gohighlightgo` v0.2.0, bez `replace`. To celowe: projekt
+- `go.mod` wskazuje wydane wersje: `gomdgo` v0.1.1, `gomermaidgo` v0.3.1 i `gohighlightgo` v0.2.0, bez `replace`. To celowe: projekt
   sprawdza publiczne API tak, jak widzi je odbiorca. Wersji `gomdgo` v0.1.0 nie używamy: jej znacznik został
   przesunięty po wydaniu i ma dwie różne treści (`../gomdgo/docs/adr/0017-version-0.1.1-and-immutable-tags.md`).
 - Żeby obejrzeć niewydaną zmianę biblioteki, użyj lokalnie `go.work` (`go work init . ../gomdgo`) i nie
