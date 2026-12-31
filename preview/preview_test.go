@@ -15,7 +15,7 @@ func TestPageRendersMarkdownAndDiagram(t *testing.T) {
 		"<table>",
 		"<figure class=\"diagram\">",
 		"<svg",
-		"<footer>GoPeekGo " + Version + " · " + libraries + " · ",
+		"<footer>GoPeekGo " + Version + " · " + libraries + mathLibrary + " · ",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("%q missing from the output", want)

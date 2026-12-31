@@ -17,3 +17,4 @@
 | 10 | texts of the host application in English for publication | done (2026-11-26) |
 | 11 | documentation in English: documents and comments (ADR 0005) | done (2026-11-26) |
 | 12 | previews of Mermaid files and of source files, older Polish encodings (ADR 0006) | done in version 0.2.0 |
+| 13 | formulas with gomathgo as MathML, on by default, the `nomath` tag turns them off (ADR 0008) | done in version 0.2.2 |

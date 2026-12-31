@@ -5,8 +5,9 @@
 #   macos/build.sh install     builds, moves it to ~/Applications and registers the extension
 #   macos/build.sh uninstall   unregisters the extension and removes the application
 #
-# Syntax highlighting (gohighlightgo) is on by default; TAGS=nohighlight macos/build.sh … builds without it
-# (ADR 0003). The bundle version comes from macos/*-Info.plist; a test keeps it equal to preview.Version.
+# Syntax highlighting (gohighlightgo) and formulas (gomathgo) are on by default; TAGS=nohighlight or TAGS=nomath
+# macos/build.sh … builds without them, and TAGS="nohighlight nomath" without both (ADR 0003, ADR 0008). The
+# bundle version comes from macos/*-Info.plist; a test keeps it equal to preview.Version.
 #
 # Requires Go with cgo and the Xcode tools (swiftc, codesign). The signature is local (ad hoc); the variable
 # SIGN_IDENTITY gives another identity.

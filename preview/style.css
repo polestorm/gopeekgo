@@ -41,6 +41,15 @@ blockquote.alert::before{display:block;margin-bottom:.25em;font-weight:600;color
 section.footnotes{margin-top:2em;padding-top:1em;font-size:.85em;color:var(--muted);border-top:1px solid var(--line)}
 figure.diagram{padding:12px;border-radius:6px;background:#fff}
 pre.diagram-error{background:none}
+/* Formulas are MathML drawn by WebKit; a wide displayed formula scrolls on its own instead of widening the page.
+   A formula that cannot be written is marked like a diagram error, inside the line or as a block. */
+math[display=block]{margin:.8em 0;overflow-x:auto;overflow-y:hidden}
+.math-error{border:1px solid #b42318;padding:0 .3em;border-radius:3px}
+.math-error strong{color:#b42318;font-weight:600}
+.math-error.display{display:block;margin:.8em 0;padding:.6em .8em;white-space:pre-wrap}
+.math-error.display strong{display:block;margin-bottom:.4em}
+/* The dark red of the errors is hard to read on the dark background; a lighter red takes its place there. */
+@media screen and (prefers-color-scheme:dark){pre.diagram-error,.math-error{border-color:#f85149}pre.diagram-error strong,.math-error strong{color:#f85149}}
 footer{max-width:860px;margin:0 auto;padding:8px 32px 20px;font-size:11px;color:var(--muted)}
 /* Mixed layout: text stays in a centred column of 860px, as long lines are hard to read; tables, code blocks and
    diagrams are at least as wide as that column and, when their content is wider, grow evenly up to the width of

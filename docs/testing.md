@@ -13,8 +13,12 @@
   `testdata/SHA256SUMS`, and every file in `testdata/bench` and `testdata/features` is listed.
 - `go test -tags nohighlight ./...`: the same without highlighting (the test checks that a code block is plain
   text).
+- Formulas (default build): `$…$`, `$$…$$` and a `math` block become MathML, `$5 and $6` stays text, a formula
+  outside the subset of gomathgo is replaced by its message and escaped source without stopping the page, and a
+  code block function for `math` cannot take math blocks. `go test -tags nomath ./...` checks that without
+  formulas a dollar is text and a `math` block is code; the four combinations with `nohighlight` all pass.
 - The macOS part is checked by hand: `macos/build.sh install`, then `qlmanage -p file.md` or Space in Finder. The
-  footer of the page ("GoPeekGo 0.2.1 · gomdgo + gomermaidgo + gohighlightgo · size · time") shows that the
+  footer of the page ("GoPeekGo 0.2.2 · gomdgo + gomermaidgo + gohighlightgo + gomathgo · size · time") shows that the
   preview comes from this extension, and from which variant.
 
 ## Comparison measurements: gopeekgo and QLMarkdown
@@ -25,11 +29,54 @@ input (with checksums), the method and the limits are described in [`benchmark.m
 of the comparison in `README.md` must come from a row of this section; measurements made in another way are not
 published. The advantage is `(QLMarkdown − gopeekgo) / QLMarkdown × 100%`.
 
+### 2026-12-31, version 0.2.2, formulas: gomdgo v0.2.2 and gomathgo v0.1.0
+
+The working tree of version 0.2.2 on `68b7d2d` (before the version number was changed; gomermaidgo v0.3.1 and
+gohighlightgo v0.2.0 as in `68b7d2d`). Same tool, input and flags as in the runs below; the probe file
+`testdata/features/math-block.md` is new. Environment: Apple M4, macOS 27.0.1, mains power, **Go 1.27.5**,
+QLMarkdown 1.5.7, 15 runs per cell, other programs open on the machine, among them a Parallels virtual machine.
+This section is the source of the README table.
+
+| input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| `document.md` | 24,499 B | 4.8 ms (4.5 ms) | 25.5 ms (24.3 ms) | 81% | 9.2 MB | 21.8 MB | 58% |
+| `diagram.md` | 202 B | 4.7 ms (4.5 ms) | 21.8 ms (19.4 ms) | 79% | 9.8 MB | 18.3 MB | 46% |
+| 55 × `document.md` | 1,347,445 B | 18.8 ms (18.0 ms) | 221.2 ms (216.3 ms) | 91% | 33.7 MB | 59.6 MB | 43% |
+| `code.md` | 15,429 B | 4.9 ms (4.6 ms) | 51.6 ms (50.5 ms) | 90% | 9.8 MB | 21.2 MB | 54% |
+| 87 × `code.md` | 1,342,323 B | 33.0 ms (32.3 ms) | 2,229.2 ms (2,208.8 ms) | 99% | 43.9 MB | 57.2 MB | 23% |
+
+| size on disk | gopeekgo | QLMarkdown | advantage |
+|---|--:|--:|--:|
+| application, sum of file sizes | 8,171,432 B | 63,896,352 B | 87% |
+| extension bundle `.appex` | 8,083,504 B | 11,453,601 B | 29% |
+| extension executable, arm64 slice | 8,077,328 B | 5,426,192 B | −49% |
+
+This is the second run; the first, minutes earlier, gave 4.9, 5.7, 19.0, 5.2 and 32.8 ms and the same sizes.
+All times are about 1 ms higher than on 2026-12-14, and so are those of version 0.2.1 measured the same day
+from a clean copy of `68b7d2d`: 5.0, 4.7, 17.8, 4.9 and 32.6 ms, 8.6, 9.4, 33.2, 9.4 and 43.5 MB, application
+7,974,360 B. The change comes from the environment (Go 1.27.5 instead of 1.26.6, which also makes the
+application 0.3 MB smaller, and the virtual machine), not from gopeekgo. Against that copy, 300 runs of each
+converter, alternating, done twice, gave 0.14–0.21 ms more for version 0.2.2 on an empty file, `diagram.md`
+and `document.md` alike: the cost is in starting the program (`GODEBUG=inittrace=1` shows 0.1 ms for the
+tables of `gomathgo/formula`), not in the conversion, and a Quick Look extension process pays it once. The
+check was a one-off script and is not part of the comparison.
+
+With `-tags nomath`: 5.7, 4.6, 19.9, 5.1 and 33.2 ms; 8.7, 9.4, 33.3, 9.4 and 43.4 MB; application 8,008,520 B,
+executable 7,914,416 B, so formulas add 162,912 B and about 0.4 MB of memory. The five inputs have no formulas;
+the pages of all 32 Markdown files of the repository are the same as with version 0.2.1 apart from the
+stylesheet, except the probe `math.md`, whose formulas are now MathML.
+
+The feature probe gives the same results as before, and for the two math rows: `math.md` "yes, MathML in the
+page" against "yes, a script in the preview", `math-block.md` "yes, MathML in the page" against "no, shown as
+code". A sample page with inline, displayed, fenced, matrix and table formulas and two errors, rendered to PDF
+by `WKWebView` in the light and the dark appearance, shows every formula drawn; this check was done by eye and
+is not part of the comparison.
+
 ### 2026-12-14, version 0.2.1, gomermaidgo v0.3.0 and gohighlightgo v0.2.0
 
 The working tree of version 0.2.1 on `6b15132`: only the two libraries changed. Same tool, input and flags as in the runs
 below. Environment: Apple M4, macOS 27.0.1, mains power, Go 1.26.6, gomdgo v0.1.1, QLMarkdown 1.5.7, 15 runs per cell,
-other programs open on the machine (load average 2.4–2.9). This section is the source of the README table.
+other programs open on the machine (load average 2.4–2.9). This section was the source of the README table until version 0.2.2.
 
 | input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
 |---|--:|--:|--:|--:|--:|--:|--:|

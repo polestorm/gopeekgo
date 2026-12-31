@@ -1,14 +1,15 @@
 // Package preview builds the HTML page of the gopeekgo Quick Look preview for a Markdown file. gomdgo
 // converts the document to HTML, gomermaidgo draws the code blocks marked "mermaid" as SVG, and
-// gohighlightgo colours the other code blocks (unless the program is built with the nohighlight tag). File
+// gohighlightgo colours the other code blocks (unless the program is built with the nohighlight tag), and
+// gomathgo writes formulas as MathML (unless the program is built with the nomath tag). File
 // does the same for a file that is one Mermaid diagram or source code.
 //
 // The package needs neither cgo nor macOS, so the page can be built and tested anywhere; the Quick Look
 // extension calls it through the bridge command, and cmd/gopeekgo-render writes the same page from the
 // command line.
 //
-// A preview is used to look at any file, including broken ones, so Page never fails: a diagram that cannot
-// be drawn is replaced by its error message and source, and a panic in a library becomes a page with the
+// A preview is used to look at any file, including broken ones, so Page never fails: a diagram or a formula
+// that cannot be drawn is replaced by its error message and source, and a panic in a library becomes a page with the
 // message and the stack trace.
 package preview
 
@@ -28,7 +29,7 @@ import (
 var style string
 
 // Page returns a complete HTML document that previews the Markdown source src, with title in <title>. The
-// page has no scripts, its stylesheet and diagrams are inline, and raw HTML from the source is shown as text;
+// page has no scripts, its stylesheet, diagrams and formulas are inline, and raw HTML from the source is shown as text;
 // only images the document itself links to by address are left for the viewer to load.
 func Page(src []byte, title string) (out []byte) {
 	defer func() {
@@ -43,6 +44,7 @@ func Page(src []byte, title string) (out []byte) {
 		CodeBlocks: map[string]gomdgo.CodeBlockFunc{"mermaid": diagram},
 	}
 	addHighlighting(cfg.CodeBlocks)
+	addMath(&cfg)
 	start := time.Now()
 	body, err := gomdgo.New(cfg).Render(src)
 	elapsed := time.Since(start)
@@ -60,7 +62,7 @@ func page(title string, body []byte, size int, elapsed time.Duration) []byte {
 	out = append(out, body...)
 	out = append(out, "</main>\n"...)
 	out = fmt.Appendf(out, "<footer>GoPeekGo %s · %s · %d B → %d B · %s</footer>\n",
-		Version, libraries, size, len(body), elapsed.Round(10*time.Microsecond))
+		Version, libraries+mathLibrary, size, len(body), elapsed.Round(10*time.Microsecond))
 	return append(out, "</body>\n</html>\n"...)
 }
 
@@ -87,6 +89,17 @@ func diagram(b gomdgo.CodeBlock) (out []byte, err error) {
 func diagramError(b gomdgo.CodeBlock, message string) []byte {
 	return []byte(fmt.Sprintf("<pre class=\"diagram-error\"><strong>mermaid, line %d: %s</strong>%s</pre>\n",
 		b.Line, html.EscapeString(message), html.EscapeString(string(b.Code))))
+}
+
+// mathError takes the place of a formula that gomathgo cannot write: the message with the line of the formula,
+// then its source. The element is a span, as a formula may stand inside a line; a displayed one is a block.
+func mathError(m gomdgo.Math, message string) []byte {
+	class := "math-error"
+	if m.Display {
+		class += " display"
+	}
+	return []byte(fmt.Sprintf("<span class=\"%s\"><strong>math, line %d: %s</strong> <code>%s</code></span>",
+		class, m.Line, html.EscapeString(message), html.EscapeString(m.Source)))
 }
 
 func head(title string) []byte {

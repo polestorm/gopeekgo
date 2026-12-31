@@ -24,6 +24,17 @@ import (
 	"github.com/polestorm/gopeekgo/tools/internal/rival"
 )
 
+// math tells formulas written into the page (MathML) from formulas left to a script in the preview.
+func math(p page) string {
+	switch {
+	case strings.Contains(p.content, "<math"):
+		return "yes, MathML in the page"
+	case strings.Contains(p.full, "MathJax") || strings.Contains(p.full, "katex"):
+		return "yes, a script in the preview"
+	}
+	return "no"
+}
+
 // A probe is one feature: a file in testdata/features and the rule that reads the result from the page.
 // The rules read the content of the page without its <style> and <script> elements, so that class names in
 // a stylesheet or a script are not taken for content; the Math rule also looks at the scripts.
@@ -92,11 +103,14 @@ var probes = []probe{
 		return "no"
 	}},
 	{"Syntax highlighting", "code.md", has(`<span class="hl`)},
-	{"Math", "math.md", func(p page) string {
-		if strings.Contains(p.full, "MathJax") || strings.Contains(p.full, "katex") {
-			return "yes, a script in the preview"
+	{"Math", "math.md", math},
+	// A fenced block in the language "math" is a displayed formula on GitHub; a converter that leaves it as a
+	// code block shows its source, even when the page loads a formula script.
+	{"Math block (```` ```math ````)", "math-block.md", func(p page) string {
+		if strings.Contains(p.content, "language-math") {
+			return "no, shown as code"
 		}
-		return "no"
+		return math(p)
 	}},
 	{"YAML front matter", "front-matter.md", func(p page) string {
 		page := p.content

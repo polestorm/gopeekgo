@@ -7,6 +7,7 @@
 //	go run ./tools/bench
 //	go run ./tools/bench -runs 30 -rival /path/to/qlmarkdown_cli
 //	go run ./tools/bench -tags nohighlight      (gopeekgo without syntax highlighting)
+//	go run ./tools/bench -tags nomath           (gopeekgo without formulas)
 package main
 
 import (
@@ -107,7 +108,7 @@ func main() {
 	fmt.Printf("- gopeekgo: %s, commit %s%s, build tags %q\n", output(own, "-version"),
 		output("git", "rev-parse", "--short", "HEAD"), dirty(), *tags)
 	fmt.Printf("- libraries: %s\n", strings.ReplaceAll(output("go", "list", "-m", "github.com/polestorm/gomdgo",
-		"github.com/polestorm/gomermaidgo", "github.com/polestorm/gohighlightgo"), "\n", ", "))
+		"github.com/polestorm/gomermaidgo", "github.com/polestorm/gohighlightgo", "github.com/polestorm/gomathgo"), "\n", ", "))
 	if rivalFound {
 		fmt.Printf("- other project: %s, version %s\n", *rivalPath,
 			output("plutil", "-extract", "CFBundleShortVersionString", "raw", filepath.Join(*rivalApp, "Contents", "Info.plist")))

@@ -15,6 +15,7 @@ go run ./tools/bench                      # 15 runs per cell
 go run ./tools/bench -runs 30             # more runs
 go run ./tools/bench -rival /path/to/cli  # another location or another converter that takes a file name
 go run ./tools/bench -tags nohighlight    # gopeekgo built without syntax highlighting
+go run ./tools/bench -tags nomath         # gopeekgo built without formulas
 go run ./tools/features                   # the feature rows (a few seconds)
 ```
 
@@ -56,7 +57,9 @@ a change of the benchmark: it updates the list and gets a new section in `docs/t
   directory (so that a relative image can be found), and applies a fixed rule to the page: for example "the
   page contains `<del>struck</del>`" for strikethrough. The rules are in `tools/features/main.go`. They read the
   page without its `<style>` and `<script>` elements, so a class name in a stylesheet does not count as
-  content; only the math rule and the script count look at the scripts.
+  content; only the math rules and the script count look at the scripts. A formula counts as written into the
+  page when the page has a `<math>` element, and as left to a script when the page loads MathJax or KaTeX; a
+  fenced `math` block that stays a `language-math` code block is "shown as code".
 - **Settings of the other project.** QLMarkdown's converter would otherwise read the settings saved in its
   application, and they change what it does (highlighting, Mermaid, alerts, emoji). Both tools pass every
   setting that has a flag, the same on every machine: the list is
@@ -75,6 +78,9 @@ a change of the benchmark: it updates the list and gets a new section in `docs/t
 - Both highlight code, but differently (QLMarkdown through the C++ program highlight, gopeekgo through
   gohighlightgo), so the output differs; the times compare the work each one does on the same text. The cost of
   highlighting alone is the difference between `tools/bench` and `tools/bench -tags nohighlight`.
+- The five inputs have no formulas, so formulas cost gopeekgo only the start of the converter and the size of
+  the application (the difference to `tools/bench -tags nomath`). QLMarkdown's MathJax works in the preview,
+  after the conversion, as Mermaid.js does.
 - A feature row says what appears in the page for one small file, not how complete the feature is.
 - Process start is a large part of the two small inputs. The large document shows the cost of the conversion
   itself.

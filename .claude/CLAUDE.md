@@ -1,14 +1,16 @@
 # gopeekgo — instrukcje dla Claude Code
 
 Projekt: podgląd Quick Look plików Markdown na macOS, renderowany bibliotekami rodziny: `gomdgo`
-(Markdown → HTML), `gomermaidgo` (bloki `mermaid` → SVG) i `gohighlightgo` (kolorowanie bloków kodu). Kod Go jest łączony z rozszerzeniem jako archiwum C,
+(Markdown → HTML), `gomermaidgo` (bloki `mermaid` → SVG), `gohighlightgo` (kolorowanie bloków kodu) i `gomathgo`
+(wzory LaTeX → MathML). Kod Go jest łączony z rozszerzeniem jako archiwum C,
 więc podgląd powstaje w procesie rozszerzenia: bez JavaScriptu, bez uruchamiania programów, bez sieci.
 Cel właściciela: testować nasze biblioteki na każdym pliku, jaki ma pod ręką, i mieć jednego z pierwszych
 prawdziwych konsumentów wydanych wersji.
 
 Stan (2026-11-26): **wydana wersja 0.1.0, repozytorium publiczne** (ADR 0004; ADR 0003, uzupełnienie: przed
 24 h fuzzingu `gohighlightgo`, wynik w `docs/testing.md`). Wersja 0.2.0 (ADR 0006, 0007): podgląd plików Mermaid i kodu,
-`gomermaidgo` v0.2.0, Go 1.26. Wersja 0.2.1 (2026-12-14): `gomermaidgo` v0.3.0, `gohighlightgo` v0.2.0. Kolorowanie włączone; polecenie `cmd/gopeekgo-render` daje tę samą stronę
+`gomermaidgo` v0.2.0, Go 1.26. Wersja 0.2.1 (2026-12-14): `gomermaidgo` v0.3.0, `gohighlightgo` v0.2.0. Wersja 0.2.2 (2026-12-31;
+ADR 0008): wzory przez `gomathgo` v0.1.0 jako MathML, `gomdgo` v0.2.2, `gomermaidgo` v0.3.1. Kolorowanie włączone; polecenie `cmd/gopeekgo-render` daje tę samą stronę
 co rozszerzenie. Zainstalowany lokalnie w `~/Applications/GoPeekGo.app`.
 Zacznij od `README.md`, potem `docs/adr/0001-scope-and-build.md`, `docs/roadmap.md`, `docs/testing.md`.
 Układ repozytorium i README trzymają schemat publicznych bibliotek rodziny (ADR 0002): w korzeniu tylko
@@ -43,7 +45,7 @@ inne zostaje małymi literami. Identyfikatory paczek: `com.polestorm.gopeekgo` i
 
 ## Zależności
 
-- `go.mod` wskazuje wydane wersje: `gomdgo` v0.1.1, `gomermaidgo` v0.3.1 i `gohighlightgo` v0.2.0, bez `replace`. To celowe: projekt
+- `go.mod` wskazuje wydane wersje: `gomdgo` v0.2.2, `gomermaidgo` v0.3.1, `gohighlightgo` v0.2.0 i `gomathgo` v0.1.0, bez `replace`. To celowe: projekt
   sprawdza publiczne API tak, jak widzi je odbiorca. Wersji `gomdgo` v0.1.0 nie używamy: jej znacznik został
   przesunięty po wydaniu i ma dwie różne treści (`../gomdgo/docs/adr/0017-version-0.1.1-and-immutable-tags.md`).
 - Żeby obejrzeć niewydaną zmianę biblioteki, użyj lokalnie `go.work` (`go work init . ../gomdgo`) i nie
@@ -52,6 +54,9 @@ inne zostaje małymi literami. Identyfikatory paczek: `com.polestorm.gopeekgo` i
   z `//go:build !nohighlight`, `preview/nohighlight.go` z `//go:build nohighlight`. Testy uruchamiaj w obu
   wariantach (`go test ./...` i `go test -tags nohighlight ./...`). H5 zmierzone 2026-11-26 (`docs/testing.md`);
   po każdym nowym wydaniu `gohighlightgo` (np. kolejne języki): `go get …@vX`, testy, `tools/bench` w obu wariantach.
+- Wzory z `../gomathgo` też są **domyślnie włączone** (ADR 0008; gomdgo ADR 0019 pkt 7): `preview/math.go`
+  z `//go:build !nomath`, `preview/nomath.go` z `//go:build nomath`; wyjście MathML (rysuje je WebKit), bez SVG
+  i bez czcionki. Testy we wszystkich czterech kombinacjach znaczników `nohighlight` i `nomath`.
 - **Kolejne znaczniki wersji tylko na decyzję właściciela**; znaczników nie przesuwamy (jak ADR 0017 w `gomdgo`).
 
 ## Jak pracujemy

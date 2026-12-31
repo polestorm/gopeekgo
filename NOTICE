@@ -4,8 +4,8 @@ Copyright 2026 Michał Głębowski (https://github.com/polestorm)
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 The built application and the gopeekgo-render command include the libraries
-gomdgo, gomermaidgo and gohighlightgo by the same author, also under the
-Apache License, Version 2.0.
+gomdgo, gomermaidgo, gohighlightgo and gomathgo by the same author, also under
+the Apache License, Version 2.0.
 
 Through gomermaidgo they also include the Arimo typeface, copyright The Arimo
 Project Authors, and a static cut of the Noto Emoji typeface, copyright Google

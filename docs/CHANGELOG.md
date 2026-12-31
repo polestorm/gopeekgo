@@ -1,10 +1,19 @@
 # Changelog
 
-## Unreleased
+## v0.2.2 (2026-12-31)
+
+### Added
+
+- Formulas (ADR 0008): `$…$` in a line, `$$…$$` and fenced ` ```math ` blocks displayed, written as MathML by
+  gomathgo v0.1.0 and drawn by WebKit; the page still has no script. A formula gomathgo cannot write is replaced
+  by the message, its line and its source. The `nomath` tag builds without formulas.
 
 ### Changed
 
+- gomdgo v0.2.2: the fixes of three releases (code spans, table rows ending with a backslash, footnote
+  back-links, extended autolinks); none of the pages of this repository's files changes.
 - gomermaidgo v0.3.1: the label of a flowchart node with a link is blue and underlined.
+- In the dark appearance, diagram and formula errors are a lighter red.
 
 ## v0.2.1 (2026-12-14)
 

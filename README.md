@@ -3,7 +3,8 @@
 GoPeekGo (module `gopeekgo`) is a Quick Look preview of Markdown files on macOS, rendered in pure Go: select a
 `.md` file in Finder and press Space. [gomdgo](https://github.com/polestorm/gomdgo) turns CommonMark and GFM into HTML,
 [gomermaidgo](https://github.com/polestorm/gomermaidgo) draws ` ```mermaid ` blocks as SVG and
-[gohighlightgo](https://github.com/polestorm/gohighlightgo) colours the code, all inside the extension: no
+[gohighlightgo](https://github.com/polestorm/gohighlightgo) colours the code and
+[gomathgo](https://github.com/polestorm/gomathgo) writes LaTeX formulas as MathML, all inside the extension: no
 JavaScript, no helper process, no network. It also previews Mermaid files (`.mmd`, `.mermaid`) and, with colours,
 source files such as `.go`, `.py`, `.json`, `.xml` or `.yaml` ([file types](docs/usage.md#file-types)).
 
@@ -16,17 +17,18 @@ go install github.com/polestorm/gopeekgo/cmd/gopeekgo-render@latest   # the same
 
 Compared with a popular free and open-source competitor (details in [Comparison](#comparison)):
 
-- **Fast**: 81–99% less time than the competitor's converter on the five test inputs.
-- **Small**: an 87% smaller application, and 24–60% less memory on every input.
-- **No scripts in the preview**: diagrams are drawn as SVG and code is highlighted while the page is built, so
-  the page has no `<script>` and loads no library from the network.
+- **Fast**: 79–99% less time than the competitor's converter on the five test inputs.
+- **Small**: an 87% smaller application, and 23–58% less memory on every input.
+- **No scripts in the preview**: diagrams are drawn as SVG, code is highlighted and formulas are written as
+  MathML while the page is built, so the page has no `<script>` and loads no library from the network; formulas
+  show without a network too.
 - **Safe by default**: raw HTML from the document is shown as text and `javascript:` links are removed.
-- **Shows its own errors**: a diagram that cannot be drawn is replaced by the message, its line number and the
-  source of the block; the rest of the page is still shown.
+- **Shows its own errors**: a diagram or a formula that cannot be drawn is replaced by the message, its line
+  number and its source; the rest of the page is still shown.
 
-Where it is weaker than the competition: no math, emoji shortcodes, YAML front matter, images with relative
-paths or settings. It is built from source for the architecture of the machine
-and signed ad hoc, and its extension executable is 51% larger.
+Where it is weaker than the competition: no emoji shortcodes, YAML front matter, images with relative paths or
+settings, and formulas only in the LaTeX subset of gomathgo, narrower than MathJax. It is built from source for the architecture of the machine
+and signed ad hoc, and its extension executable is 49% larger.
 
 ## Contents
 
@@ -39,25 +41,26 @@ and signed ad hoc, and its extension executable is 51% larger.
 
 ## Comparison
 
-| | GoPeekGo 0.2.1[^medals] | QLMarkdown 1.5.7 |
+| | GoPeekGo 0.2.2[^medals] | QLMarkdown 1.5.7 |
 |---|:---:|:---:|
-| Application on disk[^size] | 8.3 MB 🥇 | 63.9 MB |
-| Extension executable, arm64 | 8.2 MB | 5.4 MB 🥇 |
-| Time, 24 kB document[^bench] | 3.6 ms 🥇 | 22.1 ms |
-| Time, 0.2 kB with a diagram | 3.4 ms 🥇 | 17.5 ms |
-| Time, 1.3 MB document | 16.3 ms 🥇 | 219.1 ms |
-| Time, 15 kB of code in 19 languages | 3.8 ms 🥇 | 49.5 ms |
-| Time, 1.3 MB of code | 32 ms 🥇 | 2,211 ms |
-| Peak memory, 24 kB document | 8.7 MB 🥇 | 21.8 MB |
-| Peak memory, 1.3 MB document | 33.6 MB 🥇 | 59.7 MB |
-| Peak memory, 1.3 MB of code | 43.8 MB 🥇 | 57.2 MB |
+| Application on disk[^size] | 8.2 MB 🥇 | 63.9 MB |
+| Extension executable, arm64 | 8.1 MB | 5.4 MB 🥇 |
+| Time, 24 kB document[^bench] | 4.8 ms 🥇 | 25.5 ms |
+| Time, 0.2 kB with a diagram | 4.7 ms 🥇 | 21.8 ms |
+| Time, 1.3 MB document | 18.8 ms 🥇 | 221.2 ms |
+| Time, 15 kB of code in 19 languages | 4.9 ms 🥇 | 51.6 ms |
+| Time, 1.3 MB of code | 33 ms 🥇 | 2,229 ms |
+| Peak memory, 24 kB document | 9.2 MB 🥇 | 21.8 MB |
+| Peak memory, 1.3 MB document | 33.7 MB 🥇 | 59.6 MB |
+| Peak memory, 1.3 MB of code | 43.9 MB 🥇 | 57.2 MB |
 | Tables, task lists, strikethrough, `www.` links, footnotes, heading identifiers[^feat] | yes | yes |
 | Syntax highlighting | yes | yes |
 | GitHub alerts (`> [!NOTE]`) | yes | yes |
 | Mermaid diagrams | drawn as SVG while the page is built | drawn by Mermaid.js in the preview |
 | Mermaid diagram types[^types] | 33 of 33 | all of Mermaid 12.0 |
 | Scripts in the page | none 🥇 | Mermaid.js and MathJax, from `cdn.jsdelivr.net` (or embedded, a setting) |
-| Math | no | yes 🥇 |
+| Math (`$…$`, `$$…$$`)[^math] | MathML written while the page is built | MathJax in the preview |
+| Math block (` ```math `) | yes 🥇 | shown as code |
 | YAML front matter | read as Markdown | shown as metadata 🥇 |
 | Emoji shortcodes (`:smile:`) | no | yes 🥇 |
 | Image with a relative path[^img] | not shown | embedded in the page 🥇 |
@@ -80,15 +83,19 @@ different results, please open an issue.
 [^bench]: Whole process of each project's command-line converter (`gopeekgo-render`, which writes exactly the
     page the extension returns, and `qlmarkdown_cli` from the QLMarkdown bundle) on the frozen files in
     [`testdata/bench/`](testdata/bench/); median of 15 runs, peak memory from `getrusage`. `go run ./tools/bench`,
-    2026-12-14, Apple M4. GoPeekGo's time includes drawing the diagram; QLMarkdown's does not, because
+    2026-12-31, Apple M4. GoPeekGo's time includes drawing the diagram; QLMarkdown's does not, because
     Mermaid.js draws it later in the preview. [More](docs/benchmark.md)
 [^feat]: The feature rows come from `go run ./tools/features`: one small file per feature in
     [`testdata/features/`](testdata/features/), converted by both programs, and a fixed rule that reads the page.
     QLMarkdown runs with a fixed set of flags, the same on every machine
     ([`tools/internal/rival`](tools/internal/rival/rival.go)), so the settings saved in its application do not
     matter.
-[^types]: Mermaid 12.2 recognises 33 diagram types; gomermaidgo v0.3.0 draws all of them, in a documented subset of the syntax
+[^types]: Mermaid 12.2 recognises 33 diagram types; gomermaidgo v0.3.1 draws all of them, in a documented subset of the syntax
     ([its comparison](https://github.com/polestorm/gomermaidgo#comparison)). QLMarkdown runs Mermaid 12.0 itself.
+[^math]: GoPeekGo writes the subset of LaTeX that gomathgo knows (98% of the Wikipedia formulas in
+    [its comparison](https://github.com/polestorm/gomathgo#comparison)); a formula outside it shows an error with
+    its source. MathJax knows more of LaTeX, but without the network (the default setting loads it from a CDN)
+    the source stays in the preview.
 [^img]: GoPeekGo leaves the address in the page, and a Quick Look preview built from data cannot load it.
 [^pop]: Stars and forks on 2026-11-25. The last release of QLMarkdown is from 2026-10-02. Architectures,
     distribution and license were checked with `lipo`, `spctl` and the GitHub API on the same day.
