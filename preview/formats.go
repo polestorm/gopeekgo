@@ -194,6 +194,16 @@ var languageOf = func() map[string]string {
 // selects the kind of page: .mmd and .mermaid are one Mermaid diagram, the extensions of source code give
 // highlighted code, and everything else is Markdown, as in Page. Like Page, it never fails.
 func File(src []byte, name string) []byte {
+	return file(src, name, nil)
+}
+
+// FileAt is File for the file at path: the title is the last element of the path, and a Markdown page
+// embeds the local images of the document, as PageIn does.
+func FileAt(src []byte, path string) []byte {
+	return file(src, filepath.Base(path), &images{dir: filepath.Dir(path)})
+}
+
+func file(src []byte, name string, local *images) []byte {
 	ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(name), "."))
 	if ext == "mmd" || ext == "mermaid" {
 		return single(src, name, diagramFile)
@@ -201,11 +211,9 @@ func File(src []byte, name string) []byte {
 	if lang, ok := sourceLanguage(name, ext, src); ok {
 		return single(src, name, func(text []byte) []byte { return sourceFile(text, lang) })
 	}
-	return Page(decode(src), name)
+	return markdownPage(decode(src), name, local)
 }
 
-// sourceLanguage returns the language of a source file. Two cases are not decided by the extension alone: a
-// makefile usually has none, and .config is XML in .NET projects and settings lines elsewhere.
 func sourceLanguage(name, ext string, src []byte) (lang string, ok bool) {
 	switch base := strings.ToLower(filepath.Base(name)); {
 	case base == "makefile" || base == "gnumakefile":

@@ -4,5 +4,8 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key><true/>
 	<key>com.apple.security.files.user-selected.read-only</key><true/>
+	<!-- Read-only access to the home folder, so a page can embed the images next to the document (ADR 0009). -->
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-only</key>
+	<array><string>/</string></array>
 </dict>
 </plist>

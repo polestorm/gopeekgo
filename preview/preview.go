@@ -30,8 +30,20 @@ var style string
 
 // Page returns a complete HTML document that previews the Markdown source src, with title in <title>. The
 // page has no scripts, its stylesheet, diagrams and formulas are inline, and raw HTML from the source is shown as text;
-// only images the document itself links to by address are left for the viewer to load.
-func Page(src []byte, title string) (out []byte) {
+// YAML front matter is shown as a block of metadata and emoji shortcodes (:smile:) become emoji. Images keep
+// their addresses; PageIn also embeds the local ones.
+func Page(src []byte, title string) []byte {
+	return markdownPage(src, title, nil)
+}
+
+// PageIn is Page for a document in the directory dir: an image with a relative or absolute file path is read
+// from the disk and embedded in the page as a data: URL (ADR 0009), so the preview shows it. An image that
+// cannot be read, is not a picture or is too large keeps its address.
+func PageIn(src []byte, title, dir string) []byte {
+	return markdownPage(src, title, &images{dir: dir})
+}
+
+func markdownPage(src []byte, title string, local *images) (out []byte) {
 	defer func() {
 		if r := recover(); r != nil {
 			out = failure(title, fmt.Sprintf("panic: %v", r), string(debug.Stack()))
@@ -39,20 +51,42 @@ func Page(src []byte, title string) (out []byte) {
 	}()
 
 	cfg := gomdgo.Config{
-		Enable:     gomdgo.Alerts | gomdgo.Footnotes,
+		Enable:     gomdgo.Alerts | gomdgo.Footnotes | gomdgo.FrontMatter,
 		HeadingIDs: true,
 		CodeBlocks: map[string]gomdgo.CodeBlockFunc{"mermaid": diagram},
+		Shortcodes: shortcode,
+	}
+	if local != nil {
+		cfg.Images = local.source
 	}
 	addHighlighting(cfg.CodeBlocks)
 	addMath(&cfg)
 	start := time.Now()
-	body, err := gomdgo.New(cfg).Render(src)
+	doc := gomdgo.New(cfg).Parse(src)
+	body, err := doc.HTML()
+	if meta := doc.FrontMatter(); meta != nil {
+		body = append(frontMatter(meta), body...)
+	}
 	elapsed := time.Since(start)
 	if err != nil {
 		return failure(title, err.Error(), "")
 	}
 
 	return page(title, body, len(src), elapsed)
+}
+
+// shortcode returns the emoji of a gemoji name (emoji_table.go, made by tools/emoji), or "" for any other
+// name, which gomdgo then leaves as text.
+func shortcode(name string) string {
+	return emojiTable[name]
+}
+
+// frontMatter shows the YAML block at the top of a document as it is written, escaped, above the text: the
+// preview does not read YAML, it only keeps the block from being taken for Markdown.
+func frontMatter(meta []byte) []byte {
+	out := []byte("<pre class=\"front-matter\"><code class=\"language-yaml\">")
+	out = append(out, html.EscapeString(string(meta))...)
+	return append(out, "</code></pre>\n"...)
 }
 
 // page wraps the body in the complete document, with the footer.

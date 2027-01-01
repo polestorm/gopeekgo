@@ -17,8 +17,8 @@ go install github.com/polestorm/gopeekgo/cmd/gopeekgo-render@latest   # the same
 
 Compared with a popular free and open-source competitor (details in [Comparison](#comparison)):
 
-- **Fast**: 79–99% less time than the competitor's converter on the five test inputs.
-- **Small**: an 87% smaller application, and 23–58% less memory on every input.
+- **Fast**: 76–99% less time than the competitor's converter on the five test inputs.
+- **Small**: an 87% smaller application, and 22–57% less memory on every input.
 - **No scripts in the preview**: diagrams are drawn as SVG, code is highlighted and formulas are written as
   MathML while the page is built, so the page has no `<script>` and loads no library from the network; formulas
   show without a network too.
@@ -26,9 +26,9 @@ Compared with a popular free and open-source competitor (details in [Comparison]
 - **Shows its own errors**: a diagram or a formula that cannot be drawn is replaced by the message, its line
   number and its source; the rest of the page is still shown.
 
-Where it is weaker than the competition: no emoji shortcodes, YAML front matter, images with relative paths or
-settings, and formulas only in the LaTeX subset of gomathgo, narrower than MathJax. It is built from source for the architecture of the machine
-and signed ad hoc, and its extension executable is 49% larger.
+Where it is weaker than the competition: no settings, front matter shown as written rather than as a table, and formulas only in the
+LaTeX subset of gomathgo, narrower than MathJax. It is built from source for the architecture of the machine and
+signed ad hoc, and its extension executable is 54% larger.
 
 ## Contents
 
@@ -41,18 +41,18 @@ and signed ad hoc, and its extension executable is 49% larger.
 
 ## Comparison
 
-| | GoPeekGo 0.2.2[^medals] | QLMarkdown 1.5.7 |
+| | GoPeekGo 0.2.2 + ADR 0009[^medals] | QLMarkdown 1.5.7 |
 |---|:---:|:---:|
-| Application on disk[^size] | 8.2 MB 🥇 | 63.9 MB |
-| Extension executable, arm64 | 8.1 MB | 5.4 MB 🥇 |
-| Time, 24 kB document[^bench] | 4.8 ms 🥇 | 25.5 ms |
-| Time, 0.2 kB with a diagram | 4.7 ms 🥇 | 21.8 ms |
-| Time, 1.3 MB document | 18.8 ms 🥇 | 221.2 ms |
-| Time, 15 kB of code in 19 languages | 4.9 ms 🥇 | 51.6 ms |
-| Time, 1.3 MB of code | 33 ms 🥇 | 2,229 ms |
-| Peak memory, 24 kB document | 9.2 MB 🥇 | 21.8 MB |
-| Peak memory, 1.3 MB document | 33.7 MB 🥇 | 59.6 MB |
-| Peak memory, 1.3 MB of code | 43.9 MB 🥇 | 57.2 MB |
+| Application on disk[^size] | 8.5 MB 🥇 | 63.9 MB |
+| Extension executable, arm64 | 8.4 MB | 5.4 MB 🥇 |
+| Time, 24 kB document[^bench] | 4.7 ms 🥇 | 22.6 ms |
+| Time, 0.2 kB with a diagram | 4.4 ms 🥇 | 18.2 ms |
+| Time, 1.3 MB document | 19.0 ms 🥇 | 214.6 ms |
+| Time, 15 kB of code in 19 languages | 4.6 ms 🥇 | 49.4 ms |
+| Time, 1.3 MB of code | 33 ms 🥇 | 2,226 ms |
+| Peak memory, 24 kB document | 9.4 MB 🥇 | 21.8 MB |
+| Peak memory, 1.3 MB document | 34.3 MB 🥇 | 59.7 MB |
+| Peak memory, 1.3 MB of code | 44.7 MB 🥇 | 57.3 MB |
 | Tables, task lists, strikethrough, `www.` links, footnotes, heading identifiers[^feat] | yes | yes |
 | Syntax highlighting | yes | yes |
 | GitHub alerts (`> [!NOTE]`) | yes | yes |
@@ -61,9 +61,9 @@ and signed ad hoc, and its extension executable is 49% larger.
 | Scripts in the page | none 🥇 | Mermaid.js and MathJax, from `cdn.jsdelivr.net` (or embedded, a setting) |
 | Math (`$…$`, `$$…$$`)[^math] | MathML written while the page is built | MathJax in the preview |
 | Math block (` ```math `) | yes 🥇 | shown as code |
-| YAML front matter | read as Markdown | shown as metadata 🥇 |
-| Emoji shortcodes (`:smile:`) | no | yes 🥇 |
-| Image with a relative path[^img] | not shown | embedded in the page 🥇 |
+| YAML front matter | shown as metadata | shown as metadata |
+| Emoji shortcodes (`:smile:`) | yes | yes |
+| Image with a relative path[^img] | embedded in the page | embedded in the page |
 | `<script>` in the source | shown as text | shown as text |
 | Other raw HTML (`<b>`) | shown as text | rendered |
 | `javascript:` link | removed 🥇 | kept |
@@ -83,7 +83,7 @@ different results, please open an issue.
 [^bench]: Whole process of each project's command-line converter (`gopeekgo-render`, which writes exactly the
     page the extension returns, and `qlmarkdown_cli` from the QLMarkdown bundle) on the frozen files in
     [`testdata/bench/`](testdata/bench/); median of 15 runs, peak memory from `getrusage`. `go run ./tools/bench`,
-    2026-12-31, Apple M4. GoPeekGo's time includes drawing the diagram; QLMarkdown's does not, because
+    2027-01-01, Apple M4. GoPeekGo's time includes drawing the diagram; QLMarkdown's does not, because
     Mermaid.js draws it later in the preview. [More](docs/benchmark.md)
 [^feat]: The feature rows come from `go run ./tools/features`: one small file per feature in
     [`testdata/features/`](testdata/features/), converted by both programs, and a fixed rule that reads the page.
@@ -96,7 +96,9 @@ different results, please open an issue.
     [its comparison](https://github.com/polestorm/gomathgo#comparison)); a formula outside it shows an error with
     its source. MathJax knows more of LaTeX, but without the network (the default setting loads it from a CDN)
     the source stays in the preview.
-[^img]: GoPeekGo leaves the address in the page, and a Quick Look preview built from data cannot load it.
+[^img]: A Quick Look preview built from data cannot load a file, so GoPeekGo reads the picture and writes it into the
+    page (ADR 0009). macOS asks once per protected folder (Documents, Desktop, Downloads) whether GoPeekGo may
+    read it.
 [^pop]: Stars and forks on 2026-11-25. The last release of QLMarkdown is from 2026-10-02. Architectures,
     distribution and license were checked with `lipo`, `spctl` and the GitHub API on the same day.
 

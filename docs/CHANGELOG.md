@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- YAML front matter is shown above the text as a block of metadata instead of a rule and a heading, and emoji
+  shortcodes such as `:smile:` become emoji, with the 1913 names of gemoji (ADR 0009).
+- Images with a relative or absolute file path are read from the disk and embedded in the page, so the
+  preview shows them; a file that is not a picture, or larger than 16 MiB, keeps its address. The extension
+  gets read-only access to the home folder for this. `gopeekgo-render file.md` embeds them too.
+- `preview.FileAt` and `preview.PageIn`, which embed local images; `File` and `Page` keep the addresses.
+
+### Changed
+
+- gomdgo v0.3.0.
+
 ## v0.2.2 (2026-12-31)
 
 ### Added

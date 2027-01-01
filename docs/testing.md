@@ -7,7 +7,9 @@
 - `go test ./...`: package `preview` (the page contains the Markdown output and the diagram; a diagram error does
   not stop the preview; raw HTML does not reach the page; code blocks are highlighted and a block in an unknown
   language stays safe plain text; the kind of page follows the extension, and the extensions declared in `App-Info.plist`
-  match the list in the code; windows-1250, ISO-8859-2 and UTF-16 text is decoded; `preview.Version` equals `CFBundleShortVersionString` in both `Info.plist`
+  match the list in the code; windows-1250, ISO-8859-2 and UTF-16 text is decoded;
+  front matter is shown escaped as metadata, shortcodes become emoji outside code, local pictures are embedded
+  while other files, missing files, files over the limit and web addresses keep their address; `preview.Version` equals `CFBundleShortVersionString` in both `Info.plist`
   files).
 - `go test ./tools/bench`: the input of the comparison is byte for byte the one listed in
   `testdata/SHA256SUMS`, and every file in `testdata/bench` and `testdata/features` is listed.
@@ -29,13 +31,42 @@ input (with checksums), the method and the limits are described in [`benchmark.m
 of the comparison in `README.md` must come from a row of this section; measurements made in another way are not
 published. The advantage is `(QLMarkdown − gopeekgo) / QLMarkdown × 100%`.
 
+### 2027-01-01, after 0.2.2: front matter, emoji shortcodes and local images with gomdgo v0.3.0
+
+The working tree on `c4650f6` with the changes of ADR 0009 (gomdgo v0.3.0; gomermaidgo v0.3.1, gohighlightgo
+v0.2.0 and gomathgo v0.1.0 as in `c4650f6`; version number still 0.2.2). Same tool, input and flags as below.
+Environment: Apple M4, macOS 27.0.1, mains power, Go 1.27.5, QLMarkdown 1.5.7, 15 runs per cell, other
+programs open on the machine. This section is the source of the README table.
+
+| input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| `document.md` | 24,499 B | 4.7 ms (4.2 ms) | 22.6 ms (21.8 ms) | 79% | 9.4 MB | 21.8 MB | 57% |
+| `diagram.md` | 202 B | 4.4 ms (4.0 ms) | 18.2 ms (17.3 ms) | 76% | 10.1 MB | 18.4 MB | 45% |
+| 55 × `document.md` | 1,347,445 B | 19.0 ms (17.8 ms) | 214.6 ms (212.9 ms) | 91% | 34.3 MB | 59.7 MB | 43% |
+| `code.md` | 15,429 B | 4.6 ms (4.0 ms) | 49.4 ms (48.9 ms) | 91% | 10.1 MB | 21.2 MB | 52% |
+| 87 × `code.md` | 1,342,323 B | 32.7 ms (31.7 ms) | 2,226.1 ms (2,210.6 ms) | 99% | 44.7 MB | 57.3 MB | 22% |
+
+| size on disk | gopeekgo | QLMarkdown | advantage |
+|---|--:|--:|--:|
+| application, sum of file sizes | 8,462,355 B | 63,896,352 B | 87% |
+| extension bundle `.appex` | 8,373,168 B | 11,453,601 B | 27% |
+| extension executable, arm64 slice | 8,366,992 B | 5,426,192 B | −54% |
+
+The executable is 289,664 B larger than on 2026-12-31, mostly the emoji table (1913 names) and gomdgo v0.3.0.
+The feature probe (`go run ./tools/features`, the same day) now gives for gopeekgo the same as for QLMarkdown in
+the three rows of ADR 0009: front matter "shown as metadata", emoji shortcodes "yes", image with a relative
+path "embedded in the page"; the other rows are as before. In the installed extension (checked by eye in
+Quick Look, not part of the comparison) the front matter block, the emoji and images from the same folder and
+a subfolder show; macOS first asks whether GoPeekGo may open files in the Documents folder, and the page waits
+for the answer.
+
 ### 2026-12-31, version 0.2.2, formulas: gomdgo v0.2.2 and gomathgo v0.1.0
 
 The working tree of version 0.2.2 on `68b7d2d` (before the version number was changed; gomermaidgo v0.3.1 and
 gohighlightgo v0.2.0 as in `68b7d2d`). Same tool, input and flags as in the runs below; the probe file
 `testdata/features/math-block.md` is new. Environment: Apple M4, macOS 27.0.1, mains power, **Go 1.27.5**,
 QLMarkdown 1.5.7, 15 runs per cell, other programs open on the machine, among them a Parallels virtual machine.
-This section is the source of the README table.
+It was the source of the README table until 2027-01-01.
 
 | input | size | gopeekgo, median (min) | QLMarkdown, median (min) | advantage | gopeekgo memory | QLMarkdown memory | advantage |
 |---|--:|--:|--:|--:|--:|--:|--:|

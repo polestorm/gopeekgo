@@ -80,9 +80,23 @@ go install -tags nomath github.com/polestorm/gopeekgo/cmd/gopeekgo-render@latest
 - Raw HTML from the document is shown as text, and `javascript:` links are removed. The page has no scripts;
   its stylesheet, diagrams and formulas are inline.
 
-Not yet: images with relative paths, emoji shortcodes, YAML front matter as metadata, a universal binary.
+- YAML front matter (a block between `---` lines at the very top) is shown above the text as it is written, in
+  a muted block, not read as Markdown.
+- Emoji shortcodes such as `:smile:` and `:+1:` become emoji, with the names GitHub uses (gemoji); an unknown
+  name stays text, and code is left alone.
+- Images with a relative or absolute file path (`![](img/a.png)`, `![](../a.png)`) are read while the page is
+  built and embedded in it, because a Quick Look preview cannot load files itself. Only pictures are embedded
+  (PNG, JPEG, GIF, WebP, BMP, TIFF, AVIF, HEIC, SVG), up to 16 MiB each and 64 MiB per page; anything else keeps
+  its address and shows as a missing image. The extension may read the home folder for this (read only), so
+  documents on other volumes show no local images. Images on the web are left for the viewer, as before. The
+  first time a document in Documents, Desktop or Downloads has a local image, macOS asks whether GoPeekGo may
+  open files in that folder; with "Don't Allow" the images there keep their addresses, and the answer can be
+  changed in System Settings › Privacy & Security › Files and Folders.
+
+Not yet: a universal binary.
 
 ## Go package
 
 `github.com/polestorm/gopeekgo/preview` builds the page: `preview.Page(src, title)` returns a complete HTML
-document and never fails; `preview.File(src, name)` also handles Mermaid and source files, by the extension. The API may change before version 1.0.
+document and never fails; `preview.File(src, name)` also handles Mermaid and source files, by the extension; `preview.FileAt(src, path)`
+and `preview.PageIn(src, title, dir)` do the same and embed the local images of the document. The API may change before version 1.0.

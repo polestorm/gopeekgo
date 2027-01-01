@@ -12,16 +12,17 @@ final class PreviewProvider: QLPreviewProvider, QLPreviewingController {
             let source = try Data(contentsOf: url)
             reply.stringEncoding = .utf8
             reply.title = url.lastPathComponent
-            return renderPage(source: source, title: url.lastPathComponent)
+            return renderPage(source: source, path: url.path)
         }
     }
 }
 
-private func renderPage(source: Data, title: String) -> Data {
+// The bridge takes the path, not only the name, so the page can embed the images next to the file.
+private func renderPage(source: Data, path: String) -> Data {
     var length: Int32 = 0
     let page: UnsafeMutablePointer<CChar>? = source.withUnsafeBytes { raw in
-        title.withCString { titlePointer in
-            GopeekgoPreview(raw.bindMemory(to: CChar.self).baseAddress, Int32(raw.count), titlePointer, &length)
+        path.withCString { pathPointer in
+            GopeekgoPreview(raw.bindMemory(to: CChar.self).baseAddress, Int32(raw.count), pathPointer, &length)
         }
     }
     guard let page else { return Data() }
