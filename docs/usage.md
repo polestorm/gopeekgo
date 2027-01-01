@@ -16,7 +16,7 @@ qlmanage -p README.md                      # show a preview without Finder
 ```
 
 The application, GoPeekGo, is built for the architecture of the machine and signed ad hoc, for use on that machine. Its
-only job is to carry the extension; it shows a short note when opened. The footer of every preview ("GoPeekGo 0.2.2 · …") names the
+only job is to carry the extension; it shows a short note when opened. The footer of every preview ("GoPeekGo 0.3.0 · …") names the
 version and the libraries, so you can tell which preview you are looking at.
 
 macOS uses one preview extension per file type. If another Markdown preview is installed, turn it off in System

@@ -41,7 +41,7 @@ signed ad hoc, and its extension executable is 54% larger.
 
 ## Comparison
 
-| | GoPeekGo 0.2.2 + ADR 0009[^medals] | QLMarkdown 1.5.7 |
+| | GoPeekGo 0.3.0[^medals] | QLMarkdown 1.5.7 |
 |---|:---:|:---:|
 | Application on disk[^size] | 8.5 MB 🥇 | 63.9 MB |
 | Extension executable, arm64 | 8.4 MB | 5.4 MB 🥇 |

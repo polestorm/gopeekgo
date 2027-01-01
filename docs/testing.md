@@ -20,7 +20,7 @@
   code block function for `math` cannot take math blocks. `go test -tags nomath ./...` checks that without
   formulas a dollar is text and a `math` block is code; the four combinations with `nohighlight` all pass.
 - The macOS part is checked by hand: `macos/build.sh install`, then `qlmanage -p file.md` or Space in Finder. The
-  footer of the page ("GoPeekGo 0.2.2 · gomdgo + gomermaidgo + gohighlightgo + gomathgo · size · time") shows that the
+  footer of the page ("GoPeekGo 0.3.0 · gomdgo + gomermaidgo + gohighlightgo + gomathgo · size · time") shows that the
   preview comes from this extension, and from which variant.
 
 ## Comparison measurements: gopeekgo and QLMarkdown
@@ -31,10 +31,10 @@ input (with checksums), the method and the limits are described in [`benchmark.m
 of the comparison in `README.md` must come from a row of this section; measurements made in another way are not
 published. The advantage is `(QLMarkdown − gopeekgo) / QLMarkdown × 100%`.
 
-### 2027-01-01, after 0.2.2: front matter, emoji shortcodes and local images with gomdgo v0.3.0
+### 2027-01-01, version 0.3.0: front matter, emoji shortcodes and local images with gomdgo v0.3.0
 
 The working tree on `c4650f6` with the changes of ADR 0009 (gomdgo v0.3.0; gomermaidgo v0.3.1, gohighlightgo
-v0.2.0 and gomathgo v0.1.0 as in `c4650f6`; version number still 0.2.2). Same tool, input and flags as below.
+v0.2.0 and gomathgo v0.1.0 as in `c4650f6`; before the version number was changed to 0.3.0). Same tool, input and flags as below.
 Environment: Apple M4, macOS 27.0.1, mains power, Go 1.27.5, QLMarkdown 1.5.7, 15 runs per cell, other
 programs open on the machine. This section is the source of the README table.
 

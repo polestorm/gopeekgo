@@ -10,7 +10,7 @@ prawdziwych konsumentów wydanych wersji.
 Stan (2026-11-26): **wydana wersja 0.1.0, repozytorium publiczne** (ADR 0004; ADR 0003, uzupełnienie: przed
 24 h fuzzingu `gohighlightgo`, wynik w `docs/testing.md`). Wersja 0.2.0 (ADR 0006, 0007): podgląd plików Mermaid i kodu,
 `gomermaidgo` v0.2.0, Go 1.26. Wersja 0.2.1 (2026-12-14): `gomermaidgo` v0.3.0, `gohighlightgo` v0.2.0. Wersja 0.2.2 (2026-12-31;
-ADR 0008): wzory przez `gomathgo` v0.1.0 jako MathML, `gomdgo` v0.2.2, `gomermaidgo` v0.3.1. Kolorowanie włączone; polecenie `cmd/gopeekgo-render` daje tę samą stronę
+ADR 0008): wzory przez `gomathgo` v0.1.0 jako MathML, `gomdgo` v0.2.2, `gomermaidgo` v0.3.1. Wersja 0.3.0 (2027-01-01; ADR 0009): front matter, skróty emoji (gemoji), obrazki lokalne osadzane jako `data:`, `gomdgo` v0.3.0. Kolorowanie włączone; polecenie `cmd/gopeekgo-render` daje tę samą stronę
 co rozszerzenie. Zainstalowany lokalnie w `~/Applications/GoPeekGo.app`.
 Zacznij od `README.md`, potem `docs/adr/0001-scope-and-build.md`, `docs/roadmap.md`, `docs/testing.md`.
 Układ repozytorium i README trzymają schemat publicznych bibliotek rodziny (ADR 0002): w korzeniu tylko
